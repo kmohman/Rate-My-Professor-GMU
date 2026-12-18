@@ -2,12 +2,16 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { Pinecone } from "@pinecone-database/pinecone";
 import OpenAI from "openai";
+import {
+  analyzeConversationQuery,
+  DEFAULT_STARTER_FOLLOWUPS,
+  generateGroundedReply,
+  retrieveFromPinecone,
+} from "../../../lib/rag";
+import { getUserCourse } from "../../../lib/courseStore";
+import { answerCourseQuestion, COURSE_NAMESPACE } from "../../../lib/courseRag";
 
-const systemPrompt = `
-You are a helpful and knowledgeable assistant designed to help George Mason University (GMU) students find professors based on their specific needs...
-`; // keep yours as-is
-
-const CHAT_MODEL = process.env.OPENAI_CHAT_MODEL || "gpt-4o-mini";
+export const runtime = "nodejs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -36,109 +40,91 @@ export async function POST(req) {
     return jsonResponse({ error: "Invalid JSON body." }, 400);
   }
 
-  // Support both web array payload ([{role, content}, ...]) and mobile object payload ({messages, stream})
   const data = Array.isArray(body) ? body : body?.messages;
   if (!Array.isArray(data) || data.length === 0) {
     return jsonResponse({ error: "Messages array is required." }, 400);
   }
 
+  const mode = !Array.isArray(body) && body?.mode === "course" ? "course" : "professor";
+  const courseId = !Array.isArray(body) ? String(body?.courseId || "").trim() : "";
+
   const url = new URL(req.url);
   const streamParam = url.searchParams.get("stream");
+  const wantsStructured = Boolean(!Array.isArray(body) && body?.structured);
   const shouldStream =
-    streamParam !== "false" && (Array.isArray(body) || body?.stream !== false);
+    !wantsStructured &&
+    streamParam !== "false" &&
+    (Array.isArray(body) || body?.stream === true);
 
   const last = data[data.length - 1];
   const rawText = (last?.content ?? "").trim();
-
   if (!rawText) {
     return jsonResponse({ error: "Empty message." }, 400);
   }
 
-  // Better greeting detection (handles "hello!" "hi there" etc.)
-  const isGreeting = /^(hi|hello|hey|greetings)\b/i.test(rawText);
-  if (isGreeting) {
-    return jsonResponse({
-      message:
-        "Hello! Please provide more specific details (course, professor name, or what you care about: workload, exams, teaching style).",
-    });
-  }
-
   try {
-    // Init clients
     const pc = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
-    const index = pc.index("rag").namespace("ns1");
-
     const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-    // IMPORTANT: do NOT lowercase the full query for embeddings; it can hurt meaning/names
-    const embeddingResp = await openai.embeddings.create({
-      // text-embedding-ada-002 is old; use a newer embeddings model if available in your account
-      // model: "text-embedding-3-small",
-      model: "text-embedding-ada-002",
-      input: rawText,
-    });
+    let reply;
 
-    const vector = embeddingResp.data?.[0]?.embedding;
-    if (!vector) {
-      return jsonResponse({ error: "Failed to generate embedding." }, 500);
-    }
+    if (mode === "course") {
+      if (!courseId) {
+        return jsonResponse({ error: "Please select a course first." }, 400);
+      }
 
-    const results = await index.query({
-      topK: 3,
-      includeMetadata: true,
-      vector,
-    });
+      const course = await getUserCourse(userId, courseId);
+      if (!course) {
+        return jsonResponse(
+          { error: "Course not found or you do not have access to it." },
+          404
+        );
+      }
 
-    // If Pinecone returns nothing, respond gracefully (don’t stream nothing)
-    if (!results?.matches?.length) {
-      return jsonResponse({
-        message:
-          "I couldn’t find matching professors in the dataset. Try a professor name, or add criteria like 'easy exams' / 'clear lectures' for CS 112.",
+      const courseIndex = pc.index("rag").namespace(COURSE_NAMESPACE);
+      reply = await answerCourseQuestion({
+        openai,
+        index: courseIndex,
+        userId,
+        course,
+        messages: data,
       });
+    } else {
+      const profIndex = pc.index("rag").namespace("ns1");
+      const analysis = await analyzeConversationQuery(openai, data);
+
+      if (analysis.isGreeting) {
+        reply = {
+          message:
+            "Hello! Ask me about GMU Computer Science professors, compare two professors, or describe your learning preferences for a recommendation.",
+          sources: [],
+          followUps: DEFAULT_STARTER_FOLLOWUPS,
+          insufficientData: false,
+        };
+      } else {
+        const retrieval = await retrieveFromPinecone({
+          openai,
+          index: profIndex,
+          analysis,
+        });
+        reply = await generateGroundedReply({
+          openai,
+          messages: data,
+          analysis,
+          retrieval,
+        });
+      }
     }
-
-    let resultString = "\n\nReturned results from vector db:\n";
-    results.matches.forEach((match) => {
-      resultString += `Professor: ${match.id}\nSubject: ${match.metadata?.subject ?? "N/A"}\nStars: ${match.metadata?.stars ?? "N/A"}\n\n`;
-    });
-
-    const lastMessageContent = rawText + resultString;
-    const lastDataWithoutLastMessage = data.slice(0, data.length - 1);
-    const messages = [
-      { role: "system", content: systemPrompt },
-      ...lastDataWithoutLastMessage,
-      { role: "user", content: lastMessageContent },
-    ];
-
-    const completion = await openai.chat.completions.create({
-      model: CHAT_MODEL,
-      messages,
-      stream: shouldStream,
-    });
 
     if (!shouldStream) {
-      const message =
-        completion.choices?.[0]?.message?.content?.trim() ||
-        "Sorry, I couldn't generate a response.";
-      return jsonResponse({ message });
+      return jsonResponse(reply);
     }
 
+    const encoder = new TextEncoder();
     const stream = new ReadableStream({
-      async start(controller) {
-        const encoder = new TextEncoder();
-        try {
-          for await (const chunk of completion) {
-            const content = chunk.choices?.[0]?.delta?.content;
-            if (content) controller.enqueue(encoder.encode(content));
-          }
-        } catch (err) {
-          // If something fails mid-stream, still close cleanly
-          controller.enqueue(
-            encoder.encode("\n\n(Assistant error: response stream interrupted.)")
-          );
-        } finally {
-          controller.close();
-        }
+      start(controller) {
+        controller.enqueue(encoder.encode(reply.message));
+        controller.close();
       },
     });
 
@@ -150,10 +136,8 @@ export async function POST(req) {
       },
     });
   } catch (err) {
-    // ✅ This is the missing piece: quota + API errors become a real response (no infinite loading)
     const status = err?.status || err?.response?.status;
 
-    // OpenAI quota exceeded
     if (status === 429 || err?.code === "insufficient_quota") {
       return jsonResponse(
         {

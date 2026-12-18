@@ -1,60 +1,308 @@
 'use client';
-import { useState, useEffect } from "react";
-import { Box, Stack, Button, Typography, AppBar, Toolbar, Paper, CssBaseline, TextField } from "@mui/material";
+import { useState, useEffect, useMemo, useRef } from "react";
+import {
+  Alert,
+  AppBar,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Collapse,
+  CssBaseline,
+  Paper,
+  Stack,
+  Tab,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Tabs,
+  TextField,
+  ToggleButton,
+  ToggleButtonGroup,
+  Toolbar,
+  Typography,
+} from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { SignIn, useUser, useClerk } from '@clerk/nextjs';
+import { SignIn, useUser, useClerk } from "@clerk/nextjs";
+import CourseSidebar from "../../components/CourseSidebar";
+import CourseDashboardTabs from "../../components/CourseDashboardTabs";
 
-// Create a dark theme with a custom top panel style
 const darkTheme = createTheme({
   palette: {
-    mode: 'dark',
-    primary: {
-      main: '#1976d2', // A bright blue color for the top panel
-    },
-    secondary: {
-      main: '#ff4081', // Pink color for secondary elements
-    },
+    mode: "dark",
+    primary: { main: "#006633" },
+    secondary: { main: "#FFCC33" },
     background: {
-      default: '#121212',
-      paper: '#1d1d1d',
+      default: "#0b1310",
+      paper: "#131f1a",
     },
     text: {
-      primary: '#ffffff',
-      secondary: '#bbbbbb',
+      primary: "#f8fafc",
+      secondary: "#cbd5e1",
     },
   },
   typography: {
     button: {
-      fontSize: '1rem', // Make the button text larger
-      fontWeight: 'bold', // Make the button text bold
-      textTransform: 'none', // Disable uppercase transformation
+      fontSize: "0.95rem",
+      fontWeight: 600,
+      textTransform: "none",
     },
   },
 });
+
+const INITIAL_PROF_FOLLOWUPS = [
+  "Compare Dr. Susan White and Dr. Mark Rogers",
+  "I learn best with supportive professors who explain tough concepts clearly",
+  "Who are the highest rated CS 330 professors?",
+];
+
+const INITIAL_COURSE_FOLLOWUPS = [
+  "What assignments are due next week?",
+  "Which month has the heaviest workload?",
+  "How many exams do I have?",
+  "What grade do I need on the final?",
+  "What deadlines have I missed?",
+];
+
+function createProfessorWelcome() {
+  return {
+    id: `prof-welcome-${Date.now()}`,
+    role: "assistant",
+    content:
+      "Hi! I'm the **GMU Rate My Professor** assistant. Ask about a professor or course, **compare professors**, or share your **learning preferences** for personalized recommendations.",
+    sources: [],
+    followUps: INITIAL_PROF_FOLLOWUPS,
+    insufficientData: false,
+  };
+}
+
+function createCourseWelcome(course) {
+  if (!course) {
+    return {
+      id: `course-empty-${Date.now()}`,
+      role: "assistant",
+      content:
+        "Welcome to **Course Assistant**! Add or select a course on the left and upload your syllabus or course PDFs to ask questions about exams, grading, office hours, and policies.",
+      sources: [],
+      followUps: [],
+      insufficientData: false,
+    };
+  }
+
+  return {
+    id: `course-welcome-${course.id}-${Date.now()}`,
+    role: "assistant",
+    content: `You are chatting with **${course.number} - ${course.name}** (${course.professor}, ${course.semester}, Section ${course.section}). Ask questions based strictly on your uploaded PDFs for this course.`,
+    sources: [],
+    followUps: INITIAL_COURSE_FOLLOWUPS,
+    insufficientData: false,
+  };
+}
+
+/**
+ * Splits markdown content into text/bullet lines and structured markdown tables.
+ */
+function parseMessageBlocks(content) {
+  const lines = String(content || "").split("\n");
+  const blocks = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const next = lines[i + 1];
+    const isTableStart =
+      line.trim().startsWith("|") &&
+      next &&
+      /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(next.trim());
+
+    if (isTableStart) {
+      const parseRow = (rowLine) =>
+        rowLine
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((cell) => cell.trim());
+
+      const headers = parseRow(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(parseRow(lines[i]));
+        i += 1;
+      }
+      blocks.push({ type: "table", headers, rows });
+    } else {
+      blocks.push({ type: "line", text: line });
+      i += 1;
+    }
+  }
+
+  return blocks;
+}
+
+function InlineBoldText({ text }) {
+  const parts = String(text || "").split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((part, idx) =>
+        part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+          <strong key={idx}>{part.slice(2, -2)}</strong>
+        ) : (
+          <span key={idx}>{part}</span>
+        )
+      )}
+    </>
+  );
+}
+
+function FormattedWebMessage({ content }) {
+  const blocks = parseMessageBlocks(content);
+
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+      {blocks.map((block, i) => {
+        if (block.type === "table") {
+          return (
+            <TableContainer
+              key={`table-${i}`}
+              component={Paper}
+              variant="outlined"
+              sx={{
+                my: 1,
+                bgcolor: "#0f172a",
+                borderColor: "rgba(255,255,255,0.14)",
+                borderRadius: 2,
+                overflowX: "auto",
+              }}
+            >
+              <Table size="small">
+                <TableHead>
+                  <TableRow sx={{ bgcolor: "rgba(0, 102, 51, 0.35)" }}>
+                    {block.headers.map((header, hIdx) => (
+                      <TableCell
+                        key={hIdx}
+                        sx={{
+                          color: "#FFCC33",
+                          fontWeight: 700,
+                          fontSize: "0.82rem",
+                          borderColor: "rgba(255,255,255,0.12)",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {header}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {block.rows.map((row, rIdx) => (
+                    <TableRow key={rIdx}>
+                      {block.headers.map((_, cIdx) => (
+                        <TableCell
+                          key={cIdx}
+                          sx={{
+                            color: "#e2e8f0",
+                            fontSize: "0.84rem",
+                            borderColor: "rgba(255,255,255,0.08)",
+                          }}
+                        >
+                          <InlineBoldText text={row[cIdx] ?? ""} />
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          );
+        }
+
+        const trimmed = block.text.trim();
+        if (!trimmed) return <Box key={`gap-${i}`} sx={{ height: 4 }} />;
+        const bullet = trimmed.match(/^([*-])\s+(.*)$/);
+        const textLine = bullet ? `• ${bullet[2]}` : block.text;
+
+        return (
+          <Typography
+            key={`line-${i}`}
+            variant="body2"
+            sx={{ fontSize: "0.95rem", lineHeight: 1.55, pl: bullet ? 0.5 : 0 }}
+          >
+            <InlineBoldText text={textLine} />
+          </Typography>
+        );
+      })}
+    </Box>
+  );
+}
 
 export default function Home() {
   const [showLandingPage, setShowLandingPage] = useState(true);
   const [showSignIn, setShowSignIn] = useState(false);
   const [showChatInterface, setShowChatInterface] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      "role": "assistant",
-      content:
-        "Hi! I'm the GMU Rate My Professor support assistant. How can I help you today?",
-    },
-  ]);
-  const [message, setMessage] = useState('');
+
+  const [mode, setMode] = useState("professor"); // "professor" | "course"
+  const [courseTab, setCourseTab] = useState("overview"); // "overview" | "chat" | "calendar" | "assignments" | "grades" | "documents"
+  const [professorMessages, setProfessorMessages] = useState([createProfessorWelcome()]);
+
+  const [courses, setCourses] = useState([]);
+  const [loadingCourses, setLoadingCourses] = useState(false);
+  const [selectedCourseId, setSelectedCourseId] = useState("");
+  const [courseConversations, setCourseConversations] = useState({});
+
+  const [expandedSources, setExpandedSources] = useState({});
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const messagesEndRef = useRef(null);
 
   const { user } = useUser();
   const { signOut } = useClerk();
 
+  const selectedCourse = courses.find((c) => c.id === selectedCourseId) || null;
+  const activeMessages = useMemo(() => {
+    if (mode === "professor") return professorMessages;
+    if (!selectedCourse) return [createCourseWelcome(null)];
+    return courseConversations[selectedCourse.id] || [createCourseWelcome(selectedCourse)];
+  }, [mode, professorMessages, selectedCourse, courseConversations]);
+
   useEffect(() => {
     if (user) {
       setShowSignIn(false);
-      setShowLandingPage(true);  // Always show the landing page first when user signs in
+      setShowLandingPage(true);
       setShowChatInterface(false);
+      loadUserCourses();
+    } else {
+      setCourses([]);
+      setSelectedCourseId("");
+      setCourseConversations({});
     }
   }, [user]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [activeMessages, mode, selectedCourseId]);
+
+  async function loadUserCourses() {
+    setLoadingCourses(true);
+    try {
+      const res = await fetch("/api/courses");
+      if (!res.ok) return;
+      const data = await res.json();
+      const loaded = Array.isArray(data?.courses) ? data.courses : [];
+      setCourses(loaded);
+      if (loaded.length > 0) {
+        setSelectedCourseId((prev) =>
+          prev && loaded.some((c) => c.id === prev) ? prev : loaded[0].id
+        );
+      }
+    } finally {
+      setLoadingCourses(false);
+    }
+  }
 
   const handleStartClick = () => {
     if (user) {
@@ -69,78 +317,174 @@ export default function Home() {
   const handleSignOut = () => {
     signOut().then(() => {
       setShowChatInterface(false);
-      setShowSignIn(true);  // Redirect to sign-in page after sign-out
+      setShowSignIn(true);
     });
   };
 
-  const sendMessage = async () => {
-    if (message.trim() === '') {
-      return; // Exit the function if the message is empty
+  function setMessagesForTarget(targetMode, targetCourseId, updater) {
+    if (targetMode === "professor") {
+      setProfessorMessages((prev) => updater(prev));
+      return;
     }
-    setMessages((messages) => [
-      ...messages,
-      { role: "user", content: message },
-      { role: "assistant", content: '' }
+
+    setCourseConversations((prev) => {
+      const targetCourse = courses.find((c) => c.id === targetCourseId) || null;
+      const current = prev[targetCourseId] || [createCourseWelcome(targetCourse)];
+      return {
+        ...prev,
+        [targetCourseId]: updater(current),
+      };
+    });
+  }
+
+  const handleNewChat = () => {
+    if (sending) return;
+    setExpandedSources({});
+    setMessage("");
+    if (mode === "professor") {
+      setProfessorMessages([createProfessorWelcome()]);
+    } else if (selectedCourse) {
+      setCourseConversations((prev) => ({
+        ...prev,
+        [selectedCourse.id]: [createCourseWelcome(selectedCourse)],
+      }));
+    }
+  };
+
+  const toggleSources = (msgId) => {
+    setExpandedSources((prev) => ({ ...prev, [msgId]: !prev[msgId] }));
+  };
+
+  const handleCourseCreated = (course) => {
+    setCourses((prev) => [course, ...prev]);
+    setSelectedCourseId(course.id);
+    setCourseConversations((prev) => ({
+      ...prev,
+      [course.id]: [createCourseWelcome(course)],
+    }));
+  };
+
+  const handleCourseUpdated = (updatedCourse) => {
+    setCourses((prev) => prev.map((c) => (c.id === updatedCourse.id ? updatedCourse : c)));
+  };
+
+  const handleCourseDeleted = (deletedCourseId) => {
+    setCourses((prev) => {
+      const remaining = prev.filter((c) => c.id !== deletedCourseId);
+      setSelectedCourseId((cur) =>
+        cur === deletedCourseId ? remaining[0]?.id || "" : cur
+      );
+      return remaining;
+    });
+    setCourseConversations((prev) => {
+      const copy = { ...prev };
+      delete copy[deletedCourseId];
+      return copy;
+    });
+  };
+
+  const sendMessage = async (overrideText) => {
+    const text = (typeof overrideText === "string" ? overrideText : message).trim();
+    if (!text || sending) return;
+    if (mode === "course" && !selectedCourse) return;
+
+    const targetMode = mode;
+    const targetCourseId = selectedCourse?.id || "";
+    const currentHistory =
+      targetMode === "professor"
+        ? professorMessages
+        : courseConversations[targetCourseId] || [createCourseWelcome(selectedCourse)];
+
+    const userMsg = { id: `user-${Date.now()}`, role: "user", content: text };
+    const assistantId = `assistant-${Date.now() + 1}`;
+    const nextHistory = [...currentHistory, userMsg];
+
+    setMessagesForTarget(targetMode, targetCourseId, () => [
+      ...nextHistory,
+      {
+        id: assistantId,
+        role: "assistant",
+        content: "",
+        sources: [],
+        followUps: [],
+        insufficientData: false,
+      },
     ]);
 
-    setMessage('');
-    const response = fetch('/api/chat', {
-      method: "POST",
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify([...messages, { role: "user", content: message }])
-    }).then(async (res) => {
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
+    if (typeof overrideText !== "string") {
+      setMessage("");
+    }
+    setSending(true);
 
-      let result = '';
-      return reader.read().then(function processText({ done, value }) {
-        if (done) {
-          return result;
-        }
-        const text = decoder.decode(value || new Uint8Array(), { stream: true });
-        setMessages((messages) => {
-          let lastMessage = messages[messages.length - 1];
-          let otherMessages = messages.slice(0, messages.length - 1);
-          return [
-            ...otherMessages,
-            { ...lastMessage, content: lastMessage.content + text },
-          ];
-        });
-
-        return reader.read().then(processText);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: targetMode,
+          courseId: targetMode === "course" ? targetCourseId : undefined,
+          messages: nextHistory.map(({ role, content }) => ({ role, content })),
+          structured: true,
+        }),
       });
-    });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!res.ok) {
+        const errData = contentType.includes("application/json")
+          ? await res.json().catch(() => null)
+          : null;
+        throw new Error(errData?.error || `Request failed (${res.status})`);
+      }
+
+      const data = await res.json();
+      setMessagesForTarget(targetMode, targetCourseId, (msgs) =>
+        msgs.map((m) =>
+          m.id === assistantId
+            ? {
+                ...m,
+                content: data?.message || "No response received.",
+                sources: Array.isArray(data?.sources) ? data.sources : [],
+                followUps: Array.isArray(data?.followUps) ? data.followUps : [],
+                insufficientData: Boolean(data?.insufficientData),
+              }
+            : m
+        )
+      );
+    } catch (err) {
+      setMessagesForTarget(targetMode, targetCourseId, (msgs) =>
+        msgs.map((m) =>
+          m.id === assistantId
+            ? {
+                ...m,
+                content: err?.message || "Something went wrong. Please try again.",
+                sources: [],
+                followUps: [],
+                insufficientData: false,
+              }
+            : m
+        )
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   if (showSignIn) {
-    // Sign-In Page
     return (
       <ThemeProvider theme={darkTheme}>
         <CssBaseline />
-        <Box
-          sx={{
-            height: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
-          <AppBar position="static" sx={{ backgroundColor: darkTheme.palette.primary.main, height: '56px' }}>
-            <Toolbar sx={{ minHeight: '56px', justifyContent: 'space-between' }}>
-              <Typography
-                variant="h6"
-                sx={{
-                  flexGrow: 1,
-                  fontSize: { xs: '1.25rem', sm: '1.5rem', md: '1.75rem' },
-                }}
-              >
+        <Box sx={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+          <AppBar position="static" color="primary" sx={{ borderBottom: "2px solid #FFCC33" }}>
+            <Toolbar sx={{ minHeight: "56px", justifyContent: "space-between" }}>
+              <Typography variant="h6" sx={{ fontWeight: 700 }}>
                 GMU Rate My Professor
               </Typography>
-              <Button 
-                color="inherit" 
-                onClick={() => { setShowSignIn(false); setShowLandingPage(true); }} 
-                sx={{ fontSize: '1rem' }}
+              <Button
+                color="inherit"
+                onClick={() => {
+                  setShowSignIn(false);
+                  setShowLandingPage(true);
+                }}
               >
                 Back to Welcome
               </Button>
@@ -150,33 +494,28 @@ export default function Home() {
           <Box
             sx={{
               flexGrow: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
               px: 2,
             }}
           >
-            {user ?  (
+            {user ? (
               <>
-                <Typography variant="h4" sx={{ mb: 2, fontSize: { xs: '1.5rem', sm: '1.75rem', md: '2rem' } }}>
+                <Typography variant="h5" sx={{ mb: 2, textAlign: "center" }}>
                   You are already signed in. Click Start to continue.
                 </Typography>
-                <Button
-                  variant="contained"
-                  color="primary"
-                  onClick={handleStartClick}
-                  style={{ padding: '10px 0' }}
-                >
+                <Button variant="contained" color="primary" onClick={handleStartClick}>
                   Start
                 </Button>
               </>
             ) : (
               <>
-                <Typography variant="h4" sx={{ mb: 2, fontSize: { xs: '1.5rem', sm: '1.75rem', md: '2rem' } }}>
+                <Typography variant="h4" sx={{ mb: 2 }}>
                   Sign In
                 </Typography>
-                <Box sx={{ width: '100%', maxWidth: '400px', mx: 'auto' }}>
+                <Box sx={{ width: "100%", maxWidth: "400px", mx: "auto" }}>
                   <SignIn />
                 </Box>
               </>
@@ -188,7 +527,6 @@ export default function Home() {
   }
 
   if (showLandingPage) {
-    // Landing Page
     return (
       <ThemeProvider theme={darkTheme}>
         <CssBaseline />
@@ -201,46 +539,48 @@ export default function Home() {
           alignItems="center"
           bgcolor="background.default"
           color="text.primary"
+          px={2}
           sx={{
-            backgroundImage: 'url("/gmu2.png")', // Replace with the path to your image
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            backgroundImage: 'url("/gmu2.png")',
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
         >
           <Paper
-            elevation={3}
-            style={{
-              padding: '40px',
-              backgroundColor: '#1d1d1d',
-              borderRadius: '8px',
-              textAlign: 'center',
-              maxWidth: '400px',
-              width: '100%',
+            elevation={4}
+            sx={{
+              p: 4,
+              bgcolor: "rgba(19, 31, 26, 0.94)",
+              borderRadius: 3,
+              border: "1px solid rgba(255, 204, 51, 0.28)",
+              textAlign: "center",
+              maxWidth: "450px",
+              width: "100%",
             }}
           >
-            <Typography variant="h4" gutterBottom>
-              Welcome to GMU Rate My Professor (CS Dept)
+            <Typography variant="h4" fontWeight={700} gutterBottom>
+              GMU Rate My Professor
             </Typography>
-            <Typography variant="body1" gutterBottom>
-              This application helps you find professors based on your specific needs. Note: All reviews and data are fictional and for demonstration purposes only. Click the button below to get started.
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              Compare GMU professors and ratings, or switch to Course Assistant to upload your syllabi PDFs and get instant answers with page citations.
             </Typography>
-            <Stack spacing={3} marginTop={4}>
-              <Button
-                variant="contained"
-                color="primary"
-                onClick={handleStartClick}
-                style={{ padding: '10px 0' }}
-              >
-                Start
+            <Stack spacing={2} marginTop={3}>
+              <Button variant="contained" color="primary" onClick={handleStartClick} sx={{ py: 1.25 }}>
+                Start Chatting
               </Button>
-              <Button
-                variant="outlined"
-                color="secondary"
-                onClick={() => { setShowLandingPage(false); setShowSignIn(true); }}
-                style={{ padding: '10px 0' }}
-              >
-                Sign In
-              </Button>
+              {!user && (
+                <Button
+                  variant="outlined"
+                  color="secondary"
+                  onClick={() => {
+                    setShowLandingPage(false);
+                    setShowSignIn(true);
+                  }}
+                  sx={{ py: 1.25 }}
+                >
+                  Sign In
+                </Button>
+              )}
             </Stack>
           </Paper>
         </Box>
@@ -249,7 +589,11 @@ export default function Home() {
   }
 
   if (showChatInterface) {
-    // Chat Interface Page
+    const latestAssistantId = [...activeMessages]
+      .reverse()
+      .find((m) => m.role === "assistant")?.id;
+    const chatDisabled = mode === "course" && !selectedCourse;
+
     return (
       <ThemeProvider theme={darkTheme}>
         <CssBaseline />
@@ -261,100 +605,400 @@ export default function Home() {
           bgcolor="background.default"
           color="text.primary"
         >
-          {/* Top Panel */}
-          <AppBar position="fixed" color="primary" sx={{ padding: '6px 12px', height: '56px', top: 0, left: 0, right: 0 }}>
-            <Toolbar sx={{ minHeight: '56px', justifyContent: 'space-between' }}>
-              <Typography variant="h6" sx={{ flexGrow: 1, textAlign: 'left', fontSize: '1.25rem' }}>
-                Welcome {user ? user.firstName : "User"}
+          <AppBar position="static" color="primary" sx={{ borderBottom: "2px solid #FFCC33" }}>
+            <Toolbar
+              sx={{
+                minHeight: "62px",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 1,
+                py: 0.75,
+              }}
+            >
+              <Typography
+                variant="h6"
+                sx={{
+                  fontSize: { xs: "1rem", sm: "1.18rem" },
+                  fontWeight: 700,
+                }}
+              >
+                GMU Assistant {user?.firstName ? `· ${user.firstName}` : ""}
               </Typography>
-              <Button 
-                color="inherit" 
-                onClick={() => setShowLandingPage(true)} 
-                sx={{ fontSize: '1rem' }}
+
+              <ToggleButtonGroup
+                value={mode}
+                exclusive
+                size="small"
+                disabled={sending}
+                onChange={(_e, nextMode) => {
+                  if (nextMode) setMode(nextMode);
+                }}
+                sx={{
+                  bgcolor: "rgba(0,0,0,0.22)",
+                  borderRadius: 2,
+                  "& .MuiToggleButton-root": {
+                    color: "#e2e8f0",
+                    borderColor: "rgba(255,255,255,0.2)",
+                    px: 1.5,
+                    py: 0.5,
+                    fontSize: "0.82rem",
+                  },
+                  "& .Mui-selected": {
+                    bgcolor: "#FFCC33 !important",
+                    color: "#0b1310 !important",
+                    fontWeight: 700,
+                  },
+                }}
               >
-                Back to Welcome
-              </Button>
-              <Button 
-                color="inherit" 
-                onClick={handleSignOut} 
-                sx={{ fontSize: '1rem' }}
-              >
-                Sign Out
-              </Button>
+                <ToggleButton value="professor">Professor Assistant</ToggleButton>
+                <ToggleButton value="course">Course Assistant</ToggleButton>
+              </ToggleButtonGroup>
+
+              <Stack direction="row" spacing={0.5}>
+                <Button color="inherit" onClick={handleNewChat} disabled={sending || chatDisabled}>
+                  New Chat
+                </Button>
+                <Button color="inherit" onClick={() => setShowLandingPage(true)}>
+                  Home
+                </Button>
+                <Button color="inherit" onClick={handleSignOut}>
+                  Sign Out
+                </Button>
+              </Stack>
             </Toolbar>
           </AppBar>
 
-          {/* Chat Interface */}
-          <Box sx={{ marginTop: '56px', padding: '20px', flexGrow: 1 }}>
-            <Paper 
-              elevation={3} 
-              style={{
-                width: '100%',
-                maxWidth: '500px',
-                height: '700px',
-                padding: '20px',
-                backgroundColor: '#1d1d1d',
-                borderRadius: '8px',
-                color: '#ffffff',
-                display: 'flex', // Make the Paper a flex container
-                flexDirection: 'column', // Arrange children in a column
-                overflow: 'hidden', // Prevent overflow issues
-                margin: '0 auto', // Center the chat interface
+          <Box
+            sx={{
+              p: { xs: 1.25, sm: 2 },
+              flexGrow: 1,
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              justifyContent: "center",
+              gap: 2,
+              overflow: "hidden",
+              maxWidth: "1260px",
+              width: "100%",
+              mx: "auto",
+            }}
+          >
+            {mode === "course" && (
+              <CourseSidebar
+                courses={courses}
+                selectedCourseId={selectedCourseId}
+                loadingCourses={loadingCourses}
+                onSelectCourse={(id) => setSelectedCourseId(id)}
+                onCourseCreated={handleCourseCreated}
+                onCourseUpdated={handleCourseUpdated}
+                onCourseDeleted={handleCourseDeleted}
+              />
+            )}
+
+            <Paper
+              elevation={4}
+              sx={{
+                flex: 1,
+                width: "100%",
+                maxWidth: mode === "professor" ? "840px" : "none",
+                height: "100%",
+                p: { xs: 1.5, sm: 2.5 },
+                bgcolor: "background.paper",
+                borderRadius: 3,
+                border: "1px solid rgba(255, 255, 255, 0.08)",
+                display: "flex",
+                flexDirection: "column",
+                overflow: "hidden",
               }}
             >
-              <Stack
-                direction="column"
-                spacing={2}
-                flexGrow={1}
-                overflow='auto'
-              >
-                {messages.map((message, index) => (
+              {mode === "course" && selectedCourse && (
+                <>
                   <Box
-                    key={index}
-                    display="flex"
-                    justifyContent={
-                      message.role === "assistant" ? "flex-start" : 'flex-end'
-                    }
+                    sx={{
+                      mb: 1,
+                      pb: 1,
+                      borderBottom: "1px solid rgba(255,255,255,0.08)",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      gap: 1,
+                    }}
                   >
-                    <Box
-                      bgcolor={
-                        message.role === 'assistant' ? "primary.main" : "secondary.main"
-                      }
-                      color="white"
-                      borderRadius={16}
-                      p={3}
-                    >
-                      <span dangerouslySetInnerHTML={{ __html: formatMessageContent(message.content) }} />
+                    <Box>
+                      <Typography variant="subtitle1" fontWeight={700} color="#FFCC33">
+                        {selectedCourse.number}: {selectedCourse.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {selectedCourse.professor} · {selectedCourse.semester} · Sec{" "}
+                        {selectedCourse.section}
+                      </Typography>
                     </Box>
+                    <Chip
+                      label={`${selectedCourse.documents?.length || 0} PDF${
+                        (selectedCourse.documents?.length || 0) === 1 ? "" : "s"
+                      } indexed`}
+                      size="small"
+                      color="primary"
+                    />
                   </Box>
-                ))}
+
+                  <Tabs
+                    value={courseTab}
+                    onChange={(_e, next) => setCourseTab(next)}
+                    variant="scrollable"
+                    scrollButtons="auto"
+                    textColor="secondary"
+                    indicatorColor="secondary"
+                    sx={{
+                      minHeight: 38,
+                      mb: 1.5,
+                      borderBottom: "1px solid rgba(255,255,255,0.08)",
+                      "& .MuiTab-root": {
+                        minHeight: 38,
+                        py: 0.5,
+                        fontSize: "0.85rem",
+                        fontWeight: 600,
+                        textTransform: "none",
+                      },
+                    }}
+                  >
+                    <Tab value="overview" label="Overview" />
+                    <Tab value="chat" label="Chat" />
+                    <Tab value="calendar" label="Calendar" />
+                    <Tab value="assignments" label="Assignments" />
+                    <Tab value="grades" label="Grades" />
+                    <Tab value="documents" label="Documents" />
+                  </Tabs>
+                </>
+              )}
+
+              {mode === "course" && selectedCourse && courseTab !== "chat" ? (
+                <CourseDashboardTabs
+                  activeTab={courseTab}
+                  course={selectedCourse}
+                  onCourseUpdated={handleCourseUpdated}
+                />
+              ) : (
+                <>
+                  <Stack
+                    direction="column"
+                    spacing={2}
+                    flexGrow={1}
+                    overflow="auto"
+                    sx={{ pr: 0.5, pb: 1 }}
+                  >
+                {activeMessages.map((msg) => {
+                  const isAssistant = msg.role === "assistant";
+                  const sourcesOpen = Boolean(expandedSources[msg.id]);
+                  const showFollowUps =
+                    isAssistant &&
+                    msg.id === latestAssistantId &&
+                    !sending &&
+                    Array.isArray(msg.followUps) &&
+                    msg.followUps.length > 0;
+
+                  return (
+                    <Box key={msg.id} sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+                      <Box display="flex" justifyContent={isAssistant ? "flex-start" : "flex-end"}>
+                        <Box
+                          sx={{
+                            maxWidth: { xs: "92%", sm: "84%" },
+                            bgcolor: isAssistant ? "#1e293b" : "#006633",
+                            color: "#f8fafc",
+                            border: isAssistant ? "1px solid rgba(255,255,255,0.08)" : "none",
+                            borderRadius: isAssistant ? "16px 16px 16px 4px" : "16px 16px 4px 16px",
+                            px: 2.25,
+                            py: 1.5,
+                          }}
+                        >
+                          {isAssistant && msg.insufficientData && (
+                            <Alert
+                              severity="warning"
+                              variant="outlined"
+                              sx={{
+                                mb: 1.25,
+                                py: 0.25,
+                                fontSize: "0.8rem",
+                                color: "#FDE68A",
+                                borderColor: "rgba(251, 191, 36, 0.4)",
+                              }}
+                            >
+                              {mode === "course"
+                                ? "Requested detail was not found in this course's uploaded PDFs."
+                                : "Limited dataset coverage — response uses only verified records."}
+                            </Alert>
+                          )}
+
+                          {isAssistant && !msg.content ? (
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              <CircularProgress size={16} color="secondary" />
+                              <Typography variant="body2" color="text.secondary">
+                                {mode === "course"
+                                  ? "Searching your course PDFs..."
+                                  : "Searching Pinecone professor records..."}
+                              </Typography>
+                            </Stack>
+                          ) : (
+                            <FormattedWebMessage content={msg.content} />
+                          )}
+
+                          {isAssistant && Array.isArray(msg.sources) && msg.sources.length > 0 && (
+                            <Box sx={{ mt: 1.25, pt: 1, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                              <Button
+                                size="small"
+                                color="secondary"
+                                onClick={() => toggleSources(msg.id)}
+                                sx={{ px: 0.75, py: 0.25, fontSize: "0.8rem" }}
+                              >
+                                {sourcesOpen
+                                  ? `Hide Sources (${msg.sources.length})`
+                                  : `View Sources (${msg.sources.length})`}
+                              </Button>
+
+                              <Collapse in={sourcesOpen}>
+                                <Stack spacing={1} mt={1}>
+                                  {msg.sources.map((src) => {
+                                    const isCourseSrc = Boolean(src.filename || src.pageNumber);
+                                    return (
+                                      <Box
+                                        key={src.id}
+                                        sx={{
+                                          p: 1.25,
+                                          borderRadius: 2,
+                                          bgcolor: "#0f172a",
+                                          border: "1px solid rgba(255,255,255,0.1)",
+                                        }}
+                                      >
+                                        {isCourseSrc ? (
+                                          <>
+                                            <Stack
+                                              direction="row"
+                                              justifyContent="space-between"
+                                              alignItems="center"
+                                              gap={1}
+                                            >
+                                              <Typography variant="subtitle2" fontWeight={700} color="#f8fafc">
+                                                {src.filename}
+                                              </Typography>
+                                              <Typography variant="caption" color="#FFCC33" fontWeight={700}>
+                                                Page {src.pageNumber ?? "?"}
+                                              </Typography>
+                                            </Stack>
+                                            <Typography variant="caption" color="#94a3b8" display="block">
+                                              {src.courseNumber} · {src.semester} · Sec {src.section}
+                                            </Typography>
+                                            {!!src.text && (
+                                              <Typography
+                                                variant="body2"
+                                                color="#cbd5e1"
+                                                sx={{ mt: 0.5, fontSize: "0.82rem", whiteSpace: "pre-wrap" }}
+                                              >
+                                                {src.text}
+                                              </Typography>
+                                            )}
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Stack
+                                              direction="row"
+                                              justifyContent="space-between"
+                                              alignItems="center"
+                                              gap={1}
+                                            >
+                                              <Typography variant="subtitle2" fontWeight={700} color="#f8fafc">
+                                                {src.professor}
+                                              </Typography>
+                                              <Typography variant="caption" color="#FFCC33" fontWeight={700}>
+                                                ★ {src.stars ?? "N/A"}
+                                              </Typography>
+                                            </Stack>
+                                            <Typography variant="caption" color="#94a3b8" display="block">
+                                              {src.subject}
+                                            </Typography>
+                                            {!!src.review && (
+                                              <Typography variant="body2" color="#cbd5e1" sx={{ mt: 0.5, fontSize: "0.83rem" }}>
+                                                &ldquo;{src.review}&rdquo;
+                                              </Typography>
+                                            )}
+                                          </>
+                                        )}
+                                      </Box>
+                                    );
+                                  })}
+                                </Stack>
+                              </Collapse>
+                            </Box>
+                          )}
+                        </Box>
+                      </Box>
+
+                      {showFollowUps && (
+                        <Stack direction="row" flexWrap="wrap" gap={1} pl={0.5} pt={0.25}>
+                          {msg.followUps.map((q) => (
+                            <Chip
+                              key={q}
+                              label={q}
+                              onClick={() => sendMessage(q)}
+                              clickable
+                              variant="outlined"
+                              sx={{
+                                height: "auto",
+                                py: 0.5,
+                                "& .MuiChip-label": { whiteSpace: "normal" },
+                                borderColor: "rgba(255, 204, 51, 0.45)",
+                                color: "#FFCC33",
+                                "&:hover": { bgcolor: "rgba(255, 204, 51, 0.1)" },
+                              }}
+                            />
+                          ))}
+                        </Stack>
+                      )}
+                    </Box>
+                  );
+                })}
+                <div ref={messagesEndRef} />
               </Stack>
-              <Stack
-                direction="row"
-                spacing={2}
-                marginTop="20px"
-              >
+
+              <Stack direction="row" spacing={1.5} mt={2} alignItems="center">
                 <TextField
-                  label="Message"
+                  placeholder={
+                    chatDisabled
+                      ? "Add and select a course on the left first..."
+                      : mode === "course"
+                      ? `Ask about ${selectedCourse?.number || "your course"} PDFs (Enter to send)...`
+                      : "Ask about a professor, compare two professors, or share how you learn (Enter to send)..."
+                  }
                   fullWidth
                   value={message}
-                  onChange={(e) => {
-                    setMessage(e.target.value);
+                  disabled={sending || chatDisabled}
+                  onChange={(e) => setMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      sendMessage();
+                    }
                   }}
-                  InputLabelProps={{ style: { color: '#bbbbbb' } }}
-                  InputProps={{ style: { color: '#ffffff' } }}
                   variant="outlined"
-                  style={{ backgroundColor: '#333333', borderRadius: '8px' }}
+                  size="medium"
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      bgcolor: "#0f172a",
+                      borderRadius: 3,
+                    },
+                  }}
                 />
-                <Button 
-                  variant='contained' 
-                  onClick={sendMessage} 
-                  color="primary"
-                  style={{ height: '56px' }}
-                >
-                  Send
-                </Button>
-              </Stack>
+                  <Button
+                    variant="contained"
+                    onClick={() => sendMessage()}
+                    disabled={!message.trim() || sending || chatDisabled}
+                    color="primary"
+                    sx={{ height: "52px", px: 3, borderRadius: 3 }}
+                  >
+                    {sending ? "Sending..." : "Send"}
+                  </Button>
+                </Stack>
+                </>
+              )}
             </Paper>
           </Box>
         </Box>
@@ -362,17 +1006,5 @@ export default function Home() {
     );
   }
 
-  return null; // Fallback in case none of the above conditions are met
-}
-
-function formatMessageContent(content) {
-  return content
-    .replace(/(\*\*)(.*?)\1/g, '<strong>$2</strong>') // Bold text
-    .replace(/(\n)/g, '<br />') // Line breaks
-    .replace(/(1\.\s|\*\s)/g, '<li>') // Lists
-    .replace(/<\/strong>\s-\s/g, '</strong><br/><ul><li>') // Bullet points under strong text
-    .replace(/(Professor:)\s(.*?)\n/g, '<strong>$1</strong> $2<br/>') // Professor title
-    .replace(/(Subject:)\s(.*?)\n/g, '<strong>$1</strong> $2<br/>') // Subject title
-    .replace(/(Reviews:)\s(.*?)\n/g, '<strong>$1</strong> $2<br/>') // Reviews title
-    .replace(/(\n<\/li>)/g, '</li></ul>'); // Closing lists
+  return null;
 }

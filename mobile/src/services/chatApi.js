@@ -1,77 +1,132 @@
-import { fetch } from "expo/fetch";
+import { fetch as expoFetch } from "expo/fetch";
+import { Platform } from "react-native";
 import { getApiBaseUrl } from "../config";
 
-/**
- * Sends chat history to the Next.js /api/chat endpoint with the user's Clerk bearer token.
- * Streams text chunks when supported, and falls back to JSON responses for greetings or errors.
- */
-export async function sendChatMessage({ messages, token, onChunk }) {
-  const endpoint = `${getApiBaseUrl()}/api/chat`;
-  const headers = {
-    "Content-Type": "application/json",
-  };
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
+async function parseApiResponse(response) {
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+      throw new Error(data?.error || `Request failed (${response.status}).`);
+    }
+    return data;
   }
 
-  const response = await fetch(endpoint, {
+  const text = await response.text().catch(() => "");
+  if (!response.ok) {
+    throw new Error(text || `Request failed (${response.status}).`);
+  }
+  return { message: text };
+}
+
+function authHeaders(token, extra = {}) {
+  return {
+    ...extra,
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+/**
+ * Sends chat history to /api/chat for either "professor" or "course" mode.
+ */
+export async function sendChatMessage({ mode = "professor", courseId, messages, token }) {
+  const endpoint = `${getApiBaseUrl()}/api/chat`;
+  const response = await expoFetch(endpoint, {
     method: "POST",
-    headers,
+    headers: authHeaders(token, { "Content-Type": "application/json" }),
     body: JSON.stringify({
+      mode,
+      courseId: mode === "course" ? courseId : undefined,
       messages: messages.map(({ role, content }) => ({ role, content })),
-      stream: true,
+      structured: true,
     }),
   });
 
-  const contentType = response.headers.get("content-type") || "";
+  const data = await parseApiResponse(response);
+  return {
+    message: data?.message || data?.error || "No response received.",
+    sources: Array.isArray(data?.sources) ? data.sources : [],
+    followUps: Array.isArray(data?.followUps) ? data.followUps : [],
+    insufficientData: Boolean(data?.insufficientData),
+  };
+}
 
-  if (!response.ok) {
-    let errorMessage = `Request failed (${response.status}).`;
-    if (contentType.includes("application/json")) {
-      const errBody = await response.json().catch(() => null);
-      if (errBody?.error) errorMessage = errBody.error;
+export async function fetchCourses(token) {
+  const res = await expoFetch(`${getApiBaseUrl()}/api/courses`, {
+    method: "GET",
+    headers: authHeaders(token),
+  });
+  const data = await parseApiResponse(res);
+  return Array.isArray(data?.courses) ? data.courses : [];
+}
+
+export async function createCourse(token, payload) {
+  const res = await expoFetch(`${getApiBaseUrl()}/api/courses`, {
+    method: "POST",
+    headers: authHeaders(token, { "Content-Type": "application/json" }),
+    body: JSON.stringify(payload),
+  });
+  const data = await parseApiResponse(res);
+  return data?.course;
+}
+
+export async function updateCourse(token, courseId, payload) {
+  const res = await expoFetch(`${getApiBaseUrl()}/api/courses/${courseId}`, {
+    method: "PATCH",
+    headers: authHeaders(token, { "Content-Type": "application/json" }),
+    body: JSON.stringify(payload),
+  });
+  const data = await parseApiResponse(res);
+  return data?.course;
+}
+
+export async function deleteCourse(token, courseId) {
+  const res = await expoFetch(`${getApiBaseUrl()}/api/courses/${courseId}`, {
+    method: "DELETE",
+    headers: authHeaders(token),
+  });
+  return parseApiResponse(res);
+}
+
+/**
+ * Uploads one or more PDF assets (from expo-document-picker) using React Native FormData.
+ */
+export async function uploadCoursePdfs(token, courseId, assets, replaceDocumentId = "") {
+  const formData = new FormData();
+
+  for (const asset of assets) {
+    if (Platform.OS === "web" && asset.file) {
+      formData.append("files", asset.file, asset.name || "document.pdf");
     } else {
-      const errText = await response.text().catch(() => "");
-      if (errText) errorMessage = errText;
+      formData.append("files", {
+        uri: asset.uri,
+        name: asset.name || "document.pdf",
+        type: asset.mimeType || "application/pdf",
+      });
     }
-    throw new Error(errorMessage);
   }
 
-  if (contentType.includes("application/json")) {
-    const data = await response.json();
-    const message = data?.message || data?.error || "No response received.";
-    onChunk?.(message);
-    return message;
+  if (replaceDocumentId) {
+    formData.append("replaceDocumentId", replaceDocumentId);
   }
 
-  if (response.body && typeof response.body.getReader === "function") {
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let fullText = "";
+  // Use React Native's built-in fetch for multipart file uri uploads on iOS/Android
+  const res = await fetch(`${getApiBaseUrl()}/api/courses/${courseId}/documents`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: formData,
+  });
 
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      if (value) {
-        const chunk = decoder.decode(value, { stream: true });
-        if (chunk) {
-          fullText += chunk;
-          onChunk?.(fullText);
-        }
-      }
+  return parseApiResponse(res);
+}
+
+export async function deleteCourseDocument(token, courseId, documentId) {
+  const res = await expoFetch(
+    `${getApiBaseUrl()}/api/courses/${courseId}/documents/${documentId}`,
+    {
+      method: "DELETE",
+      headers: authHeaders(token),
     }
-
-    const remaining = decoder.decode();
-    if (remaining) {
-      fullText += remaining;
-      onChunk?.(fullText);
-    }
-
-    return fullText || "No response received.";
-  }
-
-  const text = await response.text();
-  onChunk?.(text);
-  return text;
+  );
+  return parseApiResponse(res);
 }
