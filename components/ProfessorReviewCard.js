@@ -170,9 +170,18 @@ export default function ProfessorReviewCard({ professorData, defaultExpanded = f
               bgcolor: "rgba(15, 23, 42, 0.88)",
               border: "1px solid rgba(255, 204, 51, 0.3)",
               textAlign: { xs: "left", sm: "right" },
-              minWidth: 132,
+              minWidth: 152,
             }}
           >
+            <Typography
+              variant="caption"
+              color="#94a3b8"
+              fontWeight={700}
+              display="block"
+              sx={{ fontSize: "0.66rem", letterSpacing: "0.06em", mb: 0.35 }}
+            >
+              OVERALL AVERAGE RATING
+            </Typography>
             <Stack direction="row" alignItems="baseline" justifyContent={{ xs: "flex-start", sm: "flex-end" }} spacing={0.5}>
               <Typography variant="h4" fontWeight={800} color="#FFCC33" sx={{ lineHeight: 1 }}>
                 {avg}
@@ -185,7 +194,7 @@ export default function ProfessorReviewCard({ professorData, defaultExpanded = f
               {renderStarsVisual(professorData.averageRating)}
             </Typography>
             <Typography variant="caption" color="#cbd5e1" display="block">
-              {total} student {total === 1 ? "review" : "reviews"}
+              Across {total} student {total === 1 ? "review" : "reviews"}
             </Typography>
           </Box>
         </Stack>
@@ -333,7 +342,9 @@ export default function ProfessorReviewCard({ professorData, defaultExpanded = f
             onClick={() => setReviewsExpanded((prev) => !prev)}
             sx={{ fontWeight: 700, borderRadius: 2 }}
           >
-            {reviewsExpanded ? `Hide All Reviews (${total})` : `View All Reviews (${total})`}
+            {reviewsExpanded
+              ? `Hide Individual Student Reviews (${total})`
+              : `View Individual Student Reviews (${total})`}
           </Button>
           <Typography variant="caption" color="#94a3b8">
             Click to filter, sort, and inspect student feedback
@@ -451,7 +462,7 @@ export default function ProfessorReviewCard({ professorData, defaultExpanded = f
                       </Stack>
                       <Chip
                         size="small"
-                        label={`★ ${Number(rev.stars || 0).toFixed(1)}`}
+                        label={`Student Rating: ★ ${Number(rev.stars || 0).toFixed(1)}`}
                         sx={{
                           height: 22,
                           fontWeight: 700,

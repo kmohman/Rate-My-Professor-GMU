@@ -413,6 +413,7 @@ export default function Home() {
         followUps: [],
         insufficientData: false,
         responseType: "text",
+        professorRatings: [],
         professorData: null,
         comparisonData: null,
         recommendationsData: null,
@@ -447,6 +448,9 @@ export default function Home() {
                 followUps: Array.isArray(data?.followUps) ? data.followUps : [],
                 insufficientData: Boolean(data?.insufficientData),
                 responseType: data?.responseType || "text",
+                professorRatings: Array.isArray(data?.professorRatings)
+                  ? data.professorRatings
+                  : [],
                 professorData: data?.professorData || null,
                 comparisonData: data?.comparisonData || null,
                 recommendationsData: Array.isArray(data?.recommendationsData)
@@ -854,6 +858,50 @@ export default function Home() {
                           ) : (
                             <>
                               <FormattedWebMessage content={msg.content} />
+                              {isAssistant &&
+                                (!msg.responseType || msg.responseType === "text") &&
+                                Array.isArray(msg.professorRatings) &&
+                                msg.professorRatings.length > 0 && (
+                                  <Box
+                                    sx={{
+                                      mt: 1.5,
+                                      p: 1.4,
+                                      borderRadius: 2.5,
+                                      bgcolor: "#0f172a",
+                                      border: "1px solid rgba(255, 204, 51, 0.25)",
+                                    }}
+                                  >
+                                    <Typography
+                                      variant="caption"
+                                      fontWeight={700}
+                                      color="#FFCC33"
+                                      display="block"
+                                      mb={0.75}
+                                      sx={{ letterSpacing: "0.04em" }}
+                                    >
+                                      OVERALL PROFESSOR AVERAGE RATINGS (SEPARATE FROM STUDENT REVIEWS)
+                                    </Typography>
+                                    <Stack direction="row" flexWrap="wrap" gap={1}>
+                                      {msg.professorRatings.map((pr) => (
+                                        <Chip
+                                          key={pr.professorId || pr.professorName}
+                                          size="small"
+                                          label={`${pr.professorName} (${pr.courseNumber}): ★ ${Number(
+                                            pr.averageRating || 0
+                                          )
+                                            .toFixed(2)
+                                            .replace(/\.00$/, ".0")} / 5 (${pr.totalReviews} reviews)`}
+                                          sx={{
+                                            bgcolor: "rgba(0, 102, 51, 0.26)",
+                                            color: "#f8fafc",
+                                            border: "1px solid rgba(255, 204, 51, 0.35)",
+                                            fontWeight: 600,
+                                          }}
+                                        />
+                                      ))}
+                                    </Stack>
+                                  </Box>
+                                )}
                               {isAssistant && msg.responseType === "professor" && msg.professorData && (
                                 <ProfessorReviewCard professorData={msg.professorData} />
                               )}
@@ -939,7 +987,7 @@ export default function Home() {
                                                 {src.professor}
                                               </Typography>
                                               <Typography variant="caption" color="#FFCC33" fontWeight={700}>
-                                                ★ {src.stars ?? "N/A"}
+                                                Student Review ★ {src.stars ?? "N/A"}
                                               </Typography>
                                             </Stack>
                                             <Typography variant="caption" color="#94a3b8" display="block">

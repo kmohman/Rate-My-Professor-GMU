@@ -49,6 +49,9 @@ export async function sendChatMessage({ mode = "professor", courseId, messages, 
     followUps: Array.isArray(data?.followUps) ? data.followUps : [],
     insufficientData: Boolean(data?.insufficientData),
     responseType: data?.responseType || "text",
+    professorRatings: Array.isArray(data?.professorRatings)
+      ? data.professorRatings
+      : [],
     professorData: data?.professorData || null,
     comparisonData: data?.comparisonData || null,
     recommendationsData: Array.isArray(data?.recommendationsData)

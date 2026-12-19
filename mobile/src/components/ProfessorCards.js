@@ -81,6 +81,7 @@ export function MobileProfessorReviewCard({ professorData, defaultExpanded = fal
           )}
         </View>
         <View style={styles.ratingBox}>
+          <Text style={styles.ratingBoxLabel}>OVERALL AVG</Text>
           <Text style={styles.ratingNum}>{avg}/5</Text>
           <Text style={styles.ratingStars}>{renderStarsVisual(professorData.averageRating)}</Text>
           <Text style={styles.ratingCount}>{total} reviews</Text>
@@ -177,7 +178,9 @@ export function MobileProfessorReviewCard({ professorData, defaultExpanded = fal
         onPress={() => setExpanded((prev) => !prev)}
       >
         <Text style={styles.toggleBtnText}>
-          {expanded ? `Hide All Reviews (${total}) ▲` : `View All Reviews (${total}) ▼`}
+          {expanded
+            ? `Hide Student Reviews (${total}) ▲`
+            : `View Individual Student Reviews (${total}) ▼`}
         </Text>
       </Pressable>
 
@@ -256,7 +259,9 @@ export function MobileProfessorReviewCard({ professorData, defaultExpanded = fal
                   {rev.reviewerId || "student_anon"} · {rev.courseNumber}
                   {rev.reviewDate ? ` · ${rev.reviewDate}` : ""}
                 </Text>
-                <Text style={styles.reviewStars}>★ {Number(rev.stars || 0).toFixed(1)}</Text>
+                <Text style={styles.reviewStars}>
+                  Student ★ {Number(rev.stars || 0).toFixed(1)}
+                </Text>
               </View>
               <Text style={styles.reviewBody}>{rev.review}</Text>
             </View>
@@ -426,6 +431,12 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: "#BBF7D0",
+  },
+  ratingBoxLabel: {
+    fontSize: 9,
+    fontWeight: "800",
+    color: "#166534",
+    letterSpacing: 0.4,
   },
   ratingNum: { fontSize: 16, fontWeight: "800", color: "#006633" },
   ratingStars: { fontSize: 11, color: "#D97706" },

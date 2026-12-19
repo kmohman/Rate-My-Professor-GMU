@@ -74,6 +74,7 @@ function createCourseWelcome(course) {
       followUps: [],
       insufficientData: false,
       responseType: "text",
+      professorRatings: [],
       professorData: null,
       comparisonData: null,
       recommendationsData: null,
@@ -309,6 +310,7 @@ export default function ChatScreen() {
       followUps: [],
       insufficientData: false,
       responseType: "text",
+      professorRatings: [],
       professorData: null,
       comparisonData: null,
       recommendationsData: null,
@@ -340,6 +342,9 @@ export default function ChatScreen() {
                 followUps: result.followUps,
                 insufficientData: result.insufficientData,
                 responseType: result.responseType || "text",
+                professorRatings: Array.isArray(result.professorRatings)
+                  ? result.professorRatings
+                  : [],
                 professorData: result.professorData || null,
                 comparisonData: result.comparisonData || null,
                 recommendationsData: result.recommendationsData || null,
@@ -457,6 +462,26 @@ export default function ChatScreen() {
               ) : (
                 <>
                   <FormattedMessageText text={item.content} isUser={isUser} />
+                  {!isUser &&
+                    (!item.responseType || item.responseType === "text") &&
+                    Array.isArray(item.professorRatings) &&
+                    item.professorRatings.length > 0 && (
+                      <View style={styles.avgRatingsBox}>
+                        <Text style={styles.avgRatingsTitle}>
+                          OVERALL AVERAGE RATINGS (APART FROM STUDENT REVIEWS)
+                        </Text>
+                        {item.professorRatings.map((pr) => (
+                          <Text
+                            key={pr.professorId || pr.professorName}
+                            style={styles.avgRatingsItem}
+                          >
+                            • {pr.professorName} ({pr.courseNumber}): ★{" "}
+                            {Number(pr.averageRating || 0).toFixed(2).replace(/\.00$/, ".0")} / 5 (
+                            {pr.totalReviews} reviews)
+                          </Text>
+                        ))}
+                      </View>
+                    )}
                   {!isUser && item.responseType === "professor" && item.professorData && (
                     <MobileProfessorReviewCard professorData={item.professorData} />
                   )}
@@ -513,7 +538,9 @@ export default function ChatScreen() {
                               <>
                                 <View style={styles.sourceHeader}>
                                   <Text style={styles.sourceProfessor}>{src.professor}</Text>
-                                  <Text style={styles.sourceStars}>★ {src.stars ?? "N/A"}</Text>
+                                  <Text style={styles.sourceStars}>
+                                    Student ★ {src.stars ?? "N/A"}
+                                  </Text>
                                 </View>
                                 <Text style={styles.sourceSubject}>{src.subject}</Text>
                                 {!!src.review && (
@@ -1269,5 +1296,26 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     fontSize: 18,
     lineHeight: 20,
+  },
+  avgRatingsBox: {
+    marginTop: 10,
+    padding: 10,
+    borderRadius: 10,
+    backgroundColor: "#F0FDF4",
+    borderWidth: 1,
+    borderColor: "#BBF7D0",
+  },
+  avgRatingsTitle: {
+    fontSize: 10,
+    fontWeight: "800",
+    color: "#166534",
+    letterSpacing: 0.4,
+    marginBottom: 4,
+  },
+  avgRatingsItem: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#0F172A",
+    lineHeight: 18,
   },
 });
