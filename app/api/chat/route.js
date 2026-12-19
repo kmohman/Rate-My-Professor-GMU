@@ -3,10 +3,8 @@ import { auth } from "@clerk/nextjs/server";
 import { Pinecone } from "@pinecone-database/pinecone";
 import OpenAI from "openai";
 import {
-  analyzeConversationQuery,
-  DEFAULT_STARTER_FOLLOWUPS,
-  generateGroundedReply,
-  retrieveFromPinecone,
+  PROFESSOR_NAMESPACE,
+  runProfessorRag,
 } from "../../../lib/rag";
 import { getUserCourse } from "../../../lib/courseStore";
 import { answerCourseQuestion, COURSE_NAMESPACE } from "../../../lib/courseRag";
@@ -91,30 +89,12 @@ export async function POST(req) {
         messages: data,
       });
     } else {
-      const profIndex = pc.index("rag").namespace("ns1");
-      const analysis = await analyzeConversationQuery(openai, data);
-
-      if (analysis.isGreeting) {
-        reply = {
-          message:
-            "Hello! Ask me about GMU Computer Science professors, compare two professors, or describe your learning preferences for a recommendation.",
-          sources: [],
-          followUps: DEFAULT_STARTER_FOLLOWUPS,
-          insufficientData: false,
-        };
-      } else {
-        const retrieval = await retrieveFromPinecone({
-          openai,
-          index: profIndex,
-          analysis,
-        });
-        reply = await generateGroundedReply({
-          openai,
-          messages: data,
-          analysis,
-          retrieval,
-        });
-      }
+      const profIndex = pc.index("rag").namespace(PROFESSOR_NAMESPACE);
+      reply = await runProfessorRag({
+        openai,
+        index: profIndex,
+        messages: data,
+      });
     }
 
     if (!shouldStream) {

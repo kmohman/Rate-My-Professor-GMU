@@ -48,6 +48,12 @@ export async function sendChatMessage({ mode = "professor", courseId, messages, 
     sources: Array.isArray(data?.sources) ? data.sources : [],
     followUps: Array.isArray(data?.followUps) ? data.followUps : [],
     insufficientData: Boolean(data?.insufficientData),
+    responseType: data?.responseType || "text",
+    professorData: data?.professorData || null,
+    comparisonData: data?.comparisonData || null,
+    recommendationsData: Array.isArray(data?.recommendationsData)
+      ? data.recommendationsData
+      : null,
   };
 }
 

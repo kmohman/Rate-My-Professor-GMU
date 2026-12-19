@@ -29,6 +29,9 @@ import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { SignIn, useUser, useClerk } from "@clerk/nextjs";
 import CourseSidebar from "../../components/CourseSidebar";
 import CourseDashboardTabs from "../../components/CourseDashboardTabs";
+import ProfessorReviewCard from "../../components/ProfessorReviewCard";
+import ProfessorComparisonCard from "../../components/ProfessorComparisonCard";
+import ProfessorRecommendationsList from "../../components/ProfessorRecommendationsList";
 import { parseApiJson } from "../../lib/httpClient";
 
 const darkTheme = createTheme({
@@ -409,6 +412,10 @@ export default function Home() {
         sources: [],
         followUps: [],
         insufficientData: false,
+        responseType: "text",
+        professorData: null,
+        comparisonData: null,
+        recommendationsData: null,
       },
     ]);
 
@@ -439,6 +446,12 @@ export default function Home() {
                 sources: Array.isArray(data?.sources) ? data.sources : [],
                 followUps: Array.isArray(data?.followUps) ? data.followUps : [],
                 insufficientData: Boolean(data?.insufficientData),
+                responseType: data?.responseType || "text",
+                professorData: data?.professorData || null,
+                comparisonData: data?.comparisonData || null,
+                recommendationsData: Array.isArray(data?.recommendationsData)
+                  ? data.recommendationsData
+                  : null,
               }
             : m
         )
@@ -795,7 +808,14 @@ export default function Home() {
                       <Box display="flex" justifyContent={isAssistant ? "flex-start" : "flex-end"}>
                         <Box
                           sx={{
-                            maxWidth: { xs: "92%", sm: "84%" },
+                            maxWidth:
+                              isAssistant && msg.responseType && msg.responseType !== "text"
+                                ? { xs: "98%", sm: "94%" }
+                                : { xs: "92%", sm: "84%" },
+                            width:
+                              isAssistant && msg.responseType && msg.responseType !== "text"
+                                ? "100%"
+                                : "auto",
                             bgcolor: isAssistant ? "#1e293b" : "#006633",
                             color: "#f8fafc",
                             border: isAssistant ? "1px solid rgba(255,255,255,0.08)" : "none",
@@ -832,7 +852,24 @@ export default function Home() {
                               </Typography>
                             </Stack>
                           ) : (
-                            <FormattedWebMessage content={msg.content} />
+                            <>
+                              <FormattedWebMessage content={msg.content} />
+                              {isAssistant && msg.responseType === "professor" && msg.professorData && (
+                                <ProfessorReviewCard professorData={msg.professorData} />
+                              )}
+                              {isAssistant &&
+                                msg.responseType === "professor_comparison" &&
+                                msg.comparisonData && (
+                                  <ProfessorComparisonCard comparisonData={msg.comparisonData} />
+                                )}
+                              {isAssistant &&
+                                msg.responseType === "professor_recommendations" &&
+                                Array.isArray(msg.recommendationsData) && (
+                                  <ProfessorRecommendationsList
+                                    recommendations={msg.recommendationsData}
+                                  />
+                                )}
+                            </>
                           )}
 
                           {isAssistant && Array.isArray(msg.sources) && msg.sources.length > 0 && (

@@ -30,6 +30,7 @@ yarn-error.log*
 
 # local course/document metadata store
 /.data/
+/backups/
 
 # vercel
 .vercel

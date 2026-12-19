@@ -1,0 +1,1174 @@
+{
+  "professors": [
+    {
+      "professorId": "prof_001",
+      "professorName": "Dr. Susan White",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_002",
+      "professorName": "Dr. Mark Rogers",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_003",
+      "professorName": "Prof. Linda Thompson",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_004",
+      "professorName": "Dr. Michael Johnson",
+      "courseNumber": "CS 455",
+      "courseName": "Computer Communications and Networking",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_005",
+      "professorName": "Prof. Emily Davis",
+      "courseNumber": "CS 211",
+      "courseName": "Object-Oriented Programming",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_006",
+      "professorName": "Dr. Richard Lee",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_007",
+      "professorName": "Prof. John Peterson",
+      "courseNumber": "CS 310",
+      "courseName": "Data Structures",
+      "subject": "CS 310 - Data Structures",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_008",
+      "professorName": "Dr. Sarah Williams",
+      "courseNumber": "CS 450",
+      "courseName": "Database Concepts",
+      "subject": "CS 450 - Database Concepts",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_009",
+      "professorName": "Prof. David Brown",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_010",
+      "professorName": "Dr. Jessica Green",
+      "courseNumber": "CS 321",
+      "courseName": "Software Engineering",
+      "subject": "CS 321 - Software Engineering",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_011",
+      "professorName": "Prof. Alan Moore",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_012",
+      "professorName": "Dr. Maria Lopez",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_013",
+      "professorName": "Prof. Kevin White",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_014",
+      "professorName": "Dr. Olivia Harris",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_015",
+      "professorName": "Prof. William Carter",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_016",
+      "professorName": "Dr. Lisa Brown",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_017",
+      "professorName": "Prof. James Allen",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_018",
+      "professorName": "Dr. Patricia Clark",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_019",
+      "professorName": "Prof. Michael Lewis",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_020",
+      "professorName": "Dr. Karen Young",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_021",
+      "professorName": "Prof. Robert Scott",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_022",
+      "professorName": "Dr. Emily Walker",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_023",
+      "professorName": "Prof. Thomas Anderson",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_024",
+      "professorName": "Dr. Nancy Adams",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_025",
+      "professorName": "Prof. Christopher Brown",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_026",
+      "professorName": "Dr. Anna Parker",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_027",
+      "professorName": "Prof. James Roberts",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_028",
+      "professorName": "Dr. Elizabeth Harris",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_029",
+      "professorName": "Prof. Kevin Thomas",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_030",
+      "professorName": "Dr. Laura Johnson",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_031",
+      "professorName": "Prof. Avery Alder (Demo)",
+      "courseNumber": "CS 110",
+      "courseName": "Essentials of Computer Science",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_032",
+      "professorName": "Prof. Blair Birch (Demo)",
+      "courseNumber": "CS 110",
+      "courseName": "Essentials of Computer Science",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_033",
+      "professorName": "Prof. Cameron Cedar (Demo)",
+      "courseNumber": "CS 110",
+      "courseName": "Essentials of Computer Science",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_034",
+      "professorName": "Prof. Dana Dale (Demo)",
+      "courseNumber": "CS 110",
+      "courseName": "Essentials of Computer Science",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_035",
+      "professorName": "Prof. Ellis Elm (Demo)",
+      "courseNumber": "CS 110",
+      "courseName": "Essentials of Computer Science",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_036",
+      "professorName": "Prof. Finley Fern (Demo)",
+      "courseNumber": "CS 110",
+      "courseName": "Essentials of Computer Science",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_037",
+      "professorName": "Prof. Harper Grove (Demo)",
+      "courseNumber": "CS 367",
+      "courseName": "Computer Systems and Programming",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_038",
+      "professorName": "Prof. Indigo Hale (Demo)",
+      "courseNumber": "CS 367",
+      "courseName": "Computer Systems and Programming",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_039",
+      "professorName": "Prof. Jules Ivory (Demo)",
+      "courseNumber": "CS 367",
+      "courseName": "Computer Systems and Programming",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_040",
+      "professorName": "Prof. Kai Juniper (Demo)",
+      "courseNumber": "CS 367",
+      "courseName": "Computer Systems and Programming",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_041",
+      "professorName": "Prof. Lane Kestrel (Demo)",
+      "courseNumber": "CS 367",
+      "courseName": "Computer Systems and Programming",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_042",
+      "professorName": "Prof. Morgan Linden (Demo)",
+      "courseNumber": "CS 367",
+      "courseName": "Computer Systems and Programming",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_043",
+      "professorName": "Prof. Nico Marlow (Demo)",
+      "courseNumber": "CS 405",
+      "courseName": "Ethics and Law for the Computing Professional",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_044",
+      "professorName": "Prof. Oakley North (Demo)",
+      "courseNumber": "CS 405",
+      "courseName": "Ethics and Law for the Computing Professional",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_045",
+      "professorName": "Prof. Parker Orchard (Demo)",
+      "courseNumber": "CS 405",
+      "courseName": "Ethics and Law for the Computing Professional",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_046",
+      "professorName": "Prof. Quinn Pine (Demo)",
+      "courseNumber": "CS 405",
+      "courseName": "Ethics and Law for the Computing Professional",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_047",
+      "professorName": "Prof. Reese Ridge (Demo)",
+      "courseNumber": "CS 405",
+      "courseName": "Ethics and Law for the Computing Professional",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_048",
+      "professorName": "Prof. Rowan Stone (Demo)",
+      "courseNumber": "CS 405",
+      "courseName": "Ethics and Law for the Computing Professional",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_049",
+      "professorName": "Prof. Sage Vale (Demo)",
+      "courseNumber": "CS 451",
+      "courseName": "Computer Graphics",
+      "subject": "CS 451 - Computer Graphics",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_050",
+      "professorName": "Prof. Taylor Willow (Demo)",
+      "courseNumber": "CS 451",
+      "courseName": "Computer Graphics",
+      "subject": "CS 451 - Computer Graphics",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_051",
+      "professorName": "Prof. Avery Dale (Demo)",
+      "courseNumber": "CS 451",
+      "courseName": "Computer Graphics",
+      "subject": "CS 451 - Computer Graphics",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_052",
+      "professorName": "Prof. Blair Elm (Demo)",
+      "courseNumber": "CS 451",
+      "courseName": "Computer Graphics",
+      "subject": "CS 451 - Computer Graphics",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_053",
+      "professorName": "Prof. Cameron Fern (Demo)",
+      "courseNumber": "CS 451",
+      "courseName": "Computer Graphics",
+      "subject": "CS 451 - Computer Graphics",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_054",
+      "professorName": "Prof. Dana Grove (Demo)",
+      "courseNumber": "CS 451",
+      "courseName": "Computer Graphics",
+      "subject": "CS 451 - Computer Graphics",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_055",
+      "professorName": "Prof. Ellis Hale (Demo)",
+      "courseNumber": "CS 477",
+      "courseName": "Mobile Application Development",
+      "subject": "CS 477 - Mobile Application Development",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_056",
+      "professorName": "Prof. Finley Ivory (Demo)",
+      "courseNumber": "CS 477",
+      "courseName": "Mobile Application Development",
+      "subject": "CS 477 - Mobile Application Development",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_057",
+      "professorName": "Prof. Harper Juniper (Demo)",
+      "courseNumber": "CS 477",
+      "courseName": "Mobile Application Development",
+      "subject": "CS 477 - Mobile Application Development",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_058",
+      "professorName": "Prof. Indigo Kestrel (Demo)",
+      "courseNumber": "CS 477",
+      "courseName": "Mobile Application Development",
+      "subject": "CS 477 - Mobile Application Development",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_059",
+      "professorName": "Prof. Jules Linden (Demo)",
+      "courseNumber": "CS 477",
+      "courseName": "Mobile Application Development",
+      "subject": "CS 477 - Mobile Application Development",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_060",
+      "professorName": "Prof. Kai Marlow (Demo)",
+      "courseNumber": "CS 477",
+      "courseName": "Mobile Application Development",
+      "subject": "CS 477 - Mobile Application Development",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_061",
+      "professorName": "Prof. Lane North (Demo)",
+      "courseNumber": "CS 483",
+      "courseName": "Analysis of Algorithms",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_062",
+      "professorName": "Prof. Morgan Orchard (Demo)",
+      "courseNumber": "CS 483",
+      "courseName": "Analysis of Algorithms",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_063",
+      "professorName": "Prof. Nico Pine (Demo)",
+      "courseNumber": "CS 483",
+      "courseName": "Analysis of Algorithms",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_064",
+      "professorName": "Prof. Oakley Ridge (Demo)",
+      "courseNumber": "CS 483",
+      "courseName": "Analysis of Algorithms",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_065",
+      "professorName": "Prof. Parker Stone (Demo)",
+      "courseNumber": "CS 483",
+      "courseName": "Analysis of Algorithms",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_066",
+      "professorName": "Prof. Quinn Vale (Demo)",
+      "courseNumber": "CS 483",
+      "courseName": "Analysis of Algorithms",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_067",
+      "professorName": "Prof. Reese Willow (Demo)",
+      "courseNumber": "CS 484",
+      "courseName": "Data Mining",
+      "subject": "CS 484 - Data Mining",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_068",
+      "professorName": "Prof. Rowan Alder (Demo)",
+      "courseNumber": "CS 484",
+      "courseName": "Data Mining",
+      "subject": "CS 484 - Data Mining",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_069",
+      "professorName": "Prof. Sage Birch (Demo)",
+      "courseNumber": "CS 484",
+      "courseName": "Data Mining",
+      "subject": "CS 484 - Data Mining",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_070",
+      "professorName": "Prof. Taylor Cedar (Demo)",
+      "courseNumber": "CS 484",
+      "courseName": "Data Mining",
+      "subject": "CS 484 - Data Mining",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_071",
+      "professorName": "Prof. Avery Grove (Demo)",
+      "courseNumber": "CS 484",
+      "courseName": "Data Mining",
+      "subject": "CS 484 - Data Mining",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_072",
+      "professorName": "Prof. Blair Hale (Demo)",
+      "courseNumber": "CS 484",
+      "courseName": "Data Mining",
+      "subject": "CS 484 - Data Mining",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_073",
+      "professorName": "Prof. Cameron Ivory (Demo)",
+      "courseNumber": "CS 480",
+      "courseName": "Artificial Intelligence",
+      "subject": "CS 480 - Artificial Intelligence",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_074",
+      "professorName": "Prof. Dana Juniper (Demo)",
+      "courseNumber": "CS 480",
+      "courseName": "Artificial Intelligence",
+      "subject": "CS 480 - Artificial Intelligence",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_075",
+      "professorName": "Prof. Ellis Kestrel (Demo)",
+      "courseNumber": "CS 480",
+      "courseName": "Artificial Intelligence",
+      "subject": "CS 480 - Artificial Intelligence",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_076",
+      "professorName": "Prof. Finley Linden (Demo)",
+      "courseNumber": "CS 480",
+      "courseName": "Artificial Intelligence",
+      "subject": "CS 480 - Artificial Intelligence",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_077",
+      "professorName": "Prof. Harper Marlow (Demo)",
+      "courseNumber": "CS 480",
+      "courseName": "Artificial Intelligence",
+      "subject": "CS 480 - Artificial Intelligence",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_078",
+      "professorName": "Prof. Indigo North (Demo)",
+      "courseNumber": "CS 480",
+      "courseName": "Artificial Intelligence",
+      "subject": "CS 480 - Artificial Intelligence",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_079",
+      "professorName": "Prof. Jules Orchard (Demo)",
+      "courseNumber": "CS 487",
+      "courseName": "Introduction to Cryptography",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_080",
+      "professorName": "Prof. Kai Pine (Demo)",
+      "courseNumber": "CS 487",
+      "courseName": "Introduction to Cryptography",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_081",
+      "professorName": "Prof. Lane Ridge (Demo)",
+      "courseNumber": "CS 487",
+      "courseName": "Introduction to Cryptography",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_082",
+      "professorName": "Prof. Morgan Stone (Demo)",
+      "courseNumber": "CS 487",
+      "courseName": "Introduction to Cryptography",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_083",
+      "professorName": "Prof. Nico Vale (Demo)",
+      "courseNumber": "CS 487",
+      "courseName": "Introduction to Cryptography",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_084",
+      "professorName": "Prof. Oakley Willow (Demo)",
+      "courseNumber": "CS 487",
+      "courseName": "Introduction to Cryptography",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_085",
+      "professorName": "Prof. Parker Alder (Demo)",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_086",
+      "professorName": "Prof. Quinn Birch (Demo)",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_087",
+      "professorName": "Prof. Reese Cedar (Demo)",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_088",
+      "professorName": "Prof. Rowan Dale (Demo)",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_089",
+      "professorName": "Prof. Sage Elm (Demo)",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_090",
+      "professorName": "Prof. Taylor Fern (Demo)",
+      "courseNumber": "CS 471",
+      "courseName": "Operating Systems",
+      "subject": "CS 471 - Operating Systems",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_091",
+      "professorName": "Prof. Avery Juniper (Demo)",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_092",
+      "professorName": "Prof. Blair Kestrel (Demo)",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_093",
+      "professorName": "Prof. Cameron Linden (Demo)",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_094",
+      "professorName": "Prof. Dana Marlow (Demo)",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_095",
+      "professorName": "Prof. Ellis North (Demo)",
+      "courseNumber": "CS 112",
+      "courseName": "Introduction to Computer Programming",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_096",
+      "professorName": "Prof. Finley Orchard (Demo)",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_097",
+      "professorName": "Prof. Harper Pine (Demo)",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_098",
+      "professorName": "Prof. Indigo Ridge (Demo)",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_099",
+      "professorName": "Prof. Jules Stone (Demo)",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_100",
+      "professorName": "Prof. Kai Vale (Demo)",
+      "courseNumber": "CS 330",
+      "courseName": "Formal Methods and Models",
+      "subject": "CS 330 - Formal Methods and Models",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_101",
+      "professorName": "Prof. Lane Willow (Demo)",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_102",
+      "professorName": "Prof. Morgan Alder (Demo)",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_103",
+      "professorName": "Prof. Nico Birch (Demo)",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_104",
+      "professorName": "Prof. Oakley Cedar (Demo)",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_105",
+      "professorName": "Prof. Parker Dale (Demo)",
+      "courseNumber": "CS 262",
+      "courseName": "Introduction to Low-Level Programming",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_106",
+      "professorName": "Prof. Quinn Elm (Demo)",
+      "courseNumber": "CS 455",
+      "courseName": "Computer Communications and Networking",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_107",
+      "professorName": "Prof. Reese Fern (Demo)",
+      "courseNumber": "CS 455",
+      "courseName": "Computer Communications and Networking",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_108",
+      "professorName": "Prof. Rowan Grove (Demo)",
+      "courseNumber": "CS 455",
+      "courseName": "Computer Communications and Networking",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_109",
+      "professorName": "Prof. Sage Hale (Demo)",
+      "courseNumber": "CS 455",
+      "courseName": "Computer Communications and Networking",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_110",
+      "professorName": "Prof. Taylor Ivory (Demo)",
+      "courseNumber": "CS 455",
+      "courseName": "Computer Communications and Networking",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_111",
+      "professorName": "Prof. Avery Marlow (Demo)",
+      "courseNumber": "CS 211",
+      "courseName": "Object-Oriented Programming",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_112",
+      "professorName": "Prof. Blair North (Demo)",
+      "courseNumber": "CS 211",
+      "courseName": "Object-Oriented Programming",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_113",
+      "professorName": "Prof. Cameron Orchard (Demo)",
+      "courseNumber": "CS 211",
+      "courseName": "Object-Oriented Programming",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_114",
+      "professorName": "Prof. Dana Pine (Demo)",
+      "courseNumber": "CS 211",
+      "courseName": "Object-Oriented Programming",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_115",
+      "professorName": "Prof. Ellis Ridge (Demo)",
+      "courseNumber": "CS 211",
+      "courseName": "Object-Oriented Programming",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_116",
+      "professorName": "Prof. Finley Stone (Demo)",
+      "courseNumber": "CS 310",
+      "courseName": "Data Structures",
+      "subject": "CS 310 - Data Structures",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_117",
+      "professorName": "Prof. Harper Vale (Demo)",
+      "courseNumber": "CS 310",
+      "courseName": "Data Structures",
+      "subject": "CS 310 - Data Structures",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_118",
+      "professorName": "Prof. Indigo Willow (Demo)",
+      "courseNumber": "CS 310",
+      "courseName": "Data Structures",
+      "subject": "CS 310 - Data Structures",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_119",
+      "professorName": "Prof. Jules Alder (Demo)",
+      "courseNumber": "CS 310",
+      "courseName": "Data Structures",
+      "subject": "CS 310 - Data Structures",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_120",
+      "professorName": "Prof. Kai Birch (Demo)",
+      "courseNumber": "CS 310",
+      "courseName": "Data Structures",
+      "subject": "CS 310 - Data Structures",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_121",
+      "professorName": "Prof. Lane Cedar (Demo)",
+      "courseNumber": "CS 450",
+      "courseName": "Database Concepts",
+      "subject": "CS 450 - Database Concepts",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_122",
+      "professorName": "Prof. Morgan Dale (Demo)",
+      "courseNumber": "CS 450",
+      "courseName": "Database Concepts",
+      "subject": "CS 450 - Database Concepts",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_123",
+      "professorName": "Prof. Nico Elm (Demo)",
+      "courseNumber": "CS 450",
+      "courseName": "Database Concepts",
+      "subject": "CS 450 - Database Concepts",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_124",
+      "professorName": "Prof. Oakley Fern (Demo)",
+      "courseNumber": "CS 450",
+      "courseName": "Database Concepts",
+      "subject": "CS 450 - Database Concepts",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_125",
+      "professorName": "Prof. Parker Grove (Demo)",
+      "courseNumber": "CS 450",
+      "courseName": "Database Concepts",
+      "subject": "CS 450 - Database Concepts",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_126",
+      "professorName": "Prof. Quinn Hale (Demo)",
+      "courseNumber": "CS 321",
+      "courseName": "Software Engineering",
+      "subject": "CS 321 - Software Engineering",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_127",
+      "professorName": "Prof. Reese Ivory (Demo)",
+      "courseNumber": "CS 321",
+      "courseName": "Software Engineering",
+      "subject": "CS 321 - Software Engineering",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_128",
+      "professorName": "Prof. Rowan Juniper (Demo)",
+      "courseNumber": "CS 321",
+      "courseName": "Software Engineering",
+      "subject": "CS 321 - Software Engineering",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_129",
+      "professorName": "Prof. Sage Kestrel (Demo)",
+      "courseNumber": "CS 321",
+      "courseName": "Software Engineering",
+      "subject": "CS 321 - Software Engineering",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    },
+    {
+      "professorId": "prof_130",
+      "professorName": "Prof. Taylor Linden (Demo)",
+      "courseNumber": "CS 321",
+      "courseName": "Software Engineering",
+      "subject": "CS 321 - Software Engineering",
+      "department": "Computer Science",
+      "university": "George Mason University"
+    }
+  ]
+}

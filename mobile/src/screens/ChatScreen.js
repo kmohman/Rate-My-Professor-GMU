@@ -15,6 +15,11 @@ import { useAuth, useUser } from "@clerk/clerk-expo";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CourseManagerModal from "../components/CourseManagerModal";
 import MobileCourseDashboard from "../components/MobileCourseDashboard";
+import {
+  MobileProfessorComparisonCard,
+  MobileProfessorRecommendationsList,
+  MobileProfessorReviewCard,
+} from "../components/ProfessorCards";
 import { fetchCourses, sendChatMessage } from "../services/chatApi";
 
 const COURSE_TABS = [
@@ -68,6 +73,10 @@ function createCourseWelcome(course) {
       sources: [],
       followUps: [],
       insufficientData: false,
+      responseType: "text",
+      professorData: null,
+      comparisonData: null,
+      recommendationsData: null,
     };
   }
 
@@ -299,6 +308,10 @@ export default function ChatScreen() {
       sources: [],
       followUps: [],
       insufficientData: false,
+      responseType: "text",
+      professorData: null,
+      comparisonData: null,
+      recommendationsData: null,
     };
 
     const historyForApi = [...currentHistory, userMsg];
@@ -326,6 +339,10 @@ export default function ChatScreen() {
                 sources: result.sources,
                 followUps: result.followUps,
                 insufficientData: result.insufficientData,
+                responseType: result.responseType || "text",
+                professorData: result.professorData || null,
+                comparisonData: result.comparisonData || null,
+                recommendationsData: result.recommendationsData || null,
               }
             : m
         )
@@ -438,7 +455,24 @@ export default function ChatScreen() {
                   </Text>
                 </View>
               ) : (
-                <FormattedMessageText text={item.content} isUser={isUser} />
+                <>
+                  <FormattedMessageText text={item.content} isUser={isUser} />
+                  {!isUser && item.responseType === "professor" && item.professorData && (
+                    <MobileProfessorReviewCard professorData={item.professorData} />
+                  )}
+                  {!isUser &&
+                    item.responseType === "professor_comparison" &&
+                    item.comparisonData && (
+                      <MobileProfessorComparisonCard comparisonData={item.comparisonData} />
+                    )}
+                  {!isUser &&
+                    item.responseType === "professor_recommendations" &&
+                    Array.isArray(item.recommendationsData) && (
+                      <MobileProfessorRecommendationsList
+                        recommendations={item.recommendationsData}
+                      />
+                    )}
+                </>
               )}
 
               {!isUser && Array.isArray(item.sources) && item.sources.length > 0 && (
