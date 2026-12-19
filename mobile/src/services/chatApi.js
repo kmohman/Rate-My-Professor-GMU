@@ -130,3 +130,30 @@ export async function deleteCourseDocument(token, courseId, documentId) {
   );
   return parseApiResponse(res);
 }
+
+export async function updateCourseDashboard(token, courseId, payload) {
+  const res = await expoFetch(
+    `${getApiBaseUrl()}/api/courses/${courseId}/dashboard`,
+    {
+      method: "PATCH",
+      headers: authHeaders(token, { "Content-Type": "application/json" }),
+      body: JSON.stringify(payload),
+    }
+  );
+  return parseApiResponse(res);
+}
+
+export async function fetchCourseIcs(token, courseId) {
+  const res = await expoFetch(
+    `${getApiBaseUrl()}/api/courses/${courseId}/calendar.ics`,
+    {
+      method: "GET",
+      headers: authHeaders(token),
+    }
+  );
+  const text = await res.text();
+  if (!res.ok) {
+    throw new Error(text || `Failed to export calendar (${res.status}).`);
+  }
+  return text;
+}

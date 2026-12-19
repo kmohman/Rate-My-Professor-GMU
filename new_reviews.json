@@ -1,0 +1,604 @@
+{
+  "reviews": [
+    {
+      "professor": "Prof. Avery Alder (Demo)",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 110: Hands-on demonstrations make basic computing concepts approachable, even without prior programming experience. Weekly exercises are short and feedback arrives before the next topic."
+    },
+    {
+      "professor": "Prof. Blair Birch (Demo)",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "stars": 3.1,
+      "review": "[Synthetic demo review] CS 110: Slides cover the material, but lab instructions sometimes assume knowledge that beginners do not have. Office hours are useful if you can attend."
+    },
+    {
+      "professor": "Prof. Cameron Cedar (Demo)",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "stars": 4.1,
+      "review": "[Synthetic demo review] CS 110: Good introduction to computing and problem solving. Quizzes emphasize terminology while the labs are more practical."
+    },
+    {
+      "professor": "Prof. Dana Dale (Demo)",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "stars": 2.6,
+      "review": "[Synthetic demo review] CS 110: Lectures move quickly through the basics and assignment rubrics could be clearer. I needed extra practice to feel prepared for the exams."
+    },
+    {
+      "professor": "Prof. Ellis Elm (Demo)",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "stars": 4.6,
+      "review": "[Synthetic demo review] CS 110: Patient explanations and plenty of examples. Participation is encouraged without putting students on the spot."
+    },
+    {
+      "professor": "Prof. Finley Fern (Demo)",
+      "subject": "CS 110 - Essentials of Computer Science",
+      "stars": 3.6,
+      "review": "[Synthetic demo review] CS 110: Manageable workload and predictable deadlines, though the course could use more interactive activities instead of long slide presentations."
+    },
+    {
+      "professor": "Prof. Harper Grove (Demo)",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 367: Explains memory, pointers and assembly using live debugging examples. Projects take time but build directly on the lectures."
+    },
+    {
+      "professor": "Prof. Indigo Hale (Demo)",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "stars": 3.3,
+      "review": "[Synthetic demo review] CS 367: The shell project is interesting but there is a steep learning curve with C. Start assignments early because setup can take longer than expected."
+    },
+    {
+      "professor": "Prof. Jules Ivory (Demo)",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "stars": 4.4,
+      "review": "[Synthetic demo review] CS 367: Tests reward understanding rather than memorization. Recitation and office hours help make sense of stack frames and binary representations."
+    },
+    {
+      "professor": "Prof. Kai Juniper (Demo)",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "stars": 2.4,
+      "review": "[Synthetic demo review] CS 367: Instructions for the systems projects were difficult to interpret and examples did not always match the test cases. I had to rely heavily on documentation."
+    },
+    {
+      "professor": "Prof. Lane Kestrel (Demo)",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "stars": 3.8,
+      "review": "[Synthetic demo review] CS 367: Challenging but fair course with regular coding assignments. Feedback on debugging techniques was useful, although lectures were dense."
+    },
+    {
+      "professor": "Prof. Morgan Linden (Demo)",
+      "subject": "CS 367 - Computer Systems and Programming",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 367: Excellent walkthroughs of processes, signals and virtual memory. Clear project checkpoints made a demanding class feel much more manageable."
+    },
+    {
+      "professor": "Prof. Nico Marlow (Demo)",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "stars": 4.7,
+      "review": "[Synthetic demo review] CS 405: Discussion-based lectures connect privacy, intellectual property and professional responsibility to realistic scenarios. The mock trial was my favorite assignment."
+    },
+    {
+      "professor": "Prof. Oakley North (Demo)",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "stars": 3.2,
+      "review": "[Synthetic demo review] CS 405: Readings are manageable, but essay expectations are not always obvious. Ask for clarification on the rubric before submitting."
+    },
+    {
+      "professor": "Prof. Parker Orchard (Demo)",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "stars": 4.4,
+      "review": "[Synthetic demo review] CS 405: Encourages students to consider competing ethical arguments rather than memorize a single correct opinion. Written feedback is constructive."
+    },
+    {
+      "professor": "Prof. Quinn Pine (Demo)",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "stars": 2.8,
+      "review": "[Synthetic demo review] CS 405: Class participation feels important, and the reading quizzes can be very specific. I would have liked more sample arguments before the mock trial."
+    },
+    {
+      "professor": "Prof. Reese Ridge (Demo)",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 405: A good non-coding course for computer science students. Short cases and group discussions make the workload reasonable."
+    },
+    {
+      "professor": "Prof. Rowan Stone (Demo)",
+      "subject": "CS 405 - Ethics and Law for the Computing Professional",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 405: Very engaging instructor with well-organized legal case studies. The assignments helped me explain technical issues to nontechnical audiences."
+    },
+    {
+      "professor": "Prof. Sage Vale (Demo)",
+      "subject": "CS 451 - Computer Graphics",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 451: Uses live OpenGL demos to illustrate transformations and projections. Programming projects are challenging, but seeing the rendered results makes them rewarding."
+    },
+    {
+      "professor": "Prof. Taylor Willow (Demo)",
+      "subject": "CS 451 - Computer Graphics",
+      "stars": 3.0,
+      "review": "[Synthetic demo review] CS 451: The matrix math and shader syntax move quickly. Some assignments require extra research beyond the lecture notes, especially lighting."
+    },
+    {
+      "professor": "Prof. Avery Dale (Demo)",
+      "subject": "CS 451 - Computer Graphics",
+      "stars": 4.4,
+      "review": "[Synthetic demo review] CS 451: Good balance of theory and visual examples. Practice problems mirror the exam concepts, and the ray tracing project is especially interesting."
+    },
+    {
+      "professor": "Prof. Blair Elm (Demo)",
+      "subject": "CS 451 - Computer Graphics",
+      "stars": 2.6,
+      "review": "[Synthetic demo review] CS 451: OpenGL setup consumed a lot of time and I wished there were more troubleshooting examples. The project deadlines felt tight."
+    },
+    {
+      "professor": "Prof. Cameron Fern (Demo)",
+      "subject": "CS 451 - Computer Graphics",
+      "stars": 3.9,
+      "review": "[Synthetic demo review] CS 451: Clear slides on the graphics pipeline and shading. Exams are more mathematical than the programming projects, so prepare for both."
+    },
+    {
+      "professor": "Prof. Dana Grove (Demo)",
+      "subject": "CS 451 - Computer Graphics",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 451: Excellent demonstrations of texture mapping, illumination, and camera transformations. Detailed project rubrics made grading feel predictable."
+    },
+    {
+      "professor": "Prof. Ellis Hale (Demo)",
+      "subject": "CS 477 - Mobile Application Development",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 477: Builds Android apps step by step, from activities to persistent storage. Labs provide a helpful starting point for larger projects."
+    },
+    {
+      "professor": "Prof. Finley Ivory (Demo)",
+      "subject": "CS 477 - Mobile Application Development",
+      "stars": 3.4,
+      "review": "[Synthetic demo review] CS 477: The projects are fun but emulator and build issues can take hours. Make sure the development environment works before the first assignment."
+    },
+    {
+      "professor": "Prof. Harper Juniper (Demo)",
+      "subject": "CS 477 - Mobile Application Development",
+      "stars": 4.5,
+      "review": "[Synthetic demo review] CS 477: Project-based course with clear examples of navigation, databases and UI design. Feedback focuses on usability as well as correctness."
+    },
+    {
+      "professor": "Prof. Indigo Kestrel (Demo)",
+      "subject": "CS 477 - Mobile Application Development",
+      "stars": 2.7,
+      "review": "[Synthetic demo review] CS 477: I struggled to keep up when new libraries were introduced quickly. More written setup instructions would have helped."
+    },
+    {
+      "professor": "Prof. Jules Linden (Demo)",
+      "subject": "CS 477 - Mobile Application Development",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 477: Practical lessons with useful demos. Most of the work is coding, and the exams require understanding Android concepts rather than copying code."
+    },
+    {
+      "professor": "Prof. Kai Marlow (Demo)",
+      "subject": "CS 477 - Mobile Application Development",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 477: Helpful feedback on mobile interfaces, accessibility and app architecture. The final project gave me a useful portfolio piece."
+    },
+    {
+      "professor": "Prof. Lane North (Demo)",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 483: Explains dynamic programming with tables and clear recurrence examples. Practice problems helped me approach unfamiliar algorithm questions."
+    },
+    {
+      "professor": "Prof. Morgan Orchard (Demo)",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "stars": 3.0,
+      "review": "[Synthetic demo review] CS 483: Proofs and recurrence relations are demanding. Lectures are organized, but exam questions are more creative than the homework."
+    },
+    {
+      "professor": "Prof. Nico Pine (Demo)",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "stars": 4.4,
+      "review": "[Synthetic demo review] CS 483: Excellent coverage of greedy algorithms, graphs and complexity. Regular problem-solving sessions help prepare for technical interviews."
+    },
+    {
+      "professor": "Prof. Oakley Ridge (Demo)",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "stars": 2.5,
+      "review": "[Synthetic demo review] CS 483: The pace felt too fast during reductions and NP-completeness. More intermediate examples would make the material easier to follow."
+    },
+    {
+      "professor": "Prof. Parker Stone (Demo)",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "stars": 3.9,
+      "review": "[Synthetic demo review] CS 483: Homework gives good practice, though it requires a lot of independent work. Grading rewards a clear explanation of correctness."
+    },
+    {
+      "professor": "Prof. Quinn Vale (Demo)",
+      "subject": "CS 483 - Analysis of Algorithms",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 483: Makes difficult graph algorithms intuitive by drawing examples and then deriving the pseudocode. Very responsive to questions during review sessions."
+    },
+    {
+      "professor": "Prof. Reese Willow (Demo)",
+      "subject": "CS 484 - Data Mining",
+      "stars": 4.6,
+      "review": "[Synthetic demo review] CS 484: Uses practical datasets to explain clustering, classification and evaluation metrics. Projects are a good introduction to applied data analysis."
+    },
+    {
+      "professor": "Prof. Rowan Alder (Demo)",
+      "subject": "CS 484 - Data Mining",
+      "stars": 3.3,
+      "review": "[Synthetic demo review] CS 484: The models are interesting, but lectures assume familiarity with statistics. I needed to review probability before completing the early assignments."
+    },
+    {
+      "professor": "Prof. Sage Birch (Demo)",
+      "subject": "CS 484 - Data Mining",
+      "stars": 4.3,
+      "review": "[Synthetic demo review] CS 484: Good mix of coding notebooks and conceptual questions. Emphasizes checking data quality and explaining model results."
+    },
+    {
+      "professor": "Prof. Taylor Cedar (Demo)",
+      "subject": "CS 484 - Data Mining",
+      "stars": 2.8,
+      "review": "[Synthetic demo review] CS 484: Project requirements were sometimes broad, and it was hard to tell how much analysis was sufficient. More examples of finished reports would help."
+    },
+    {
+      "professor": "Prof. Avery Grove (Demo)",
+      "subject": "CS 484 - Data Mining",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 484: Clear instruction on data preprocessing and feature selection. Assignments are time-consuming but relevant to real-world problems."
+    },
+    {
+      "professor": "Prof. Blair Hale (Demo)",
+      "subject": "CS 484 - Data Mining",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 484: The instructor compares models using understandable visualizations and helps students avoid misleading accuracy claims. Great feedback on projects."
+    },
+    {
+      "professor": "Prof. Cameron Ivory (Demo)",
+      "subject": "CS 480 - Artificial Intelligence",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 480: Search and reinforcement learning are explained through visual examples. Programming assignments connect the theory to game agents and decision making."
+    },
+    {
+      "professor": "Prof. Dana Juniper (Demo)",
+      "subject": "CS 480 - Artificial Intelligence",
+      "stars": 3.2,
+      "review": "[Synthetic demo review] CS 480: The early search assignments are manageable, but probability and machine learning topics arrive quickly. Extra practice is important."
+    },
+    {
+      "professor": "Prof. Ellis Kestrel (Demo)",
+      "subject": "CS 480 - Artificial Intelligence",
+      "stars": 4.4,
+      "review": "[Synthetic demo review] CS 480: Good explanations of minimax, heuristics and planning. Projects are challenging but the provided test cases are helpful."
+    },
+    {
+      "professor": "Prof. Finley Linden (Demo)",
+      "subject": "CS 480 - Artificial Intelligence",
+      "stars": 2.7,
+      "review": "[Synthetic demo review] CS 480: Lectures sometimes skipped steps in derivations, especially for probabilistic reasoning. I wanted more practice problems with solutions."
+    },
+    {
+      "professor": "Prof. Harper Marlow (Demo)",
+      "subject": "CS 480 - Artificial Intelligence",
+      "stars": 4.1,
+      "review": "[Synthetic demo review] CS 480: Useful balance of AI theory and code. Exams focus on tracing algorithms and explaining tradeoffs, not just definitions."
+    },
+    {
+      "professor": "Prof. Indigo North (Demo)",
+      "subject": "CS 480 - Artificial Intelligence",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 480: Encourages experimentation with search strategies and learning agents. Clear feedback when a solution is correct but inefficient."
+    },
+    {
+      "professor": "Prof. Jules Orchard (Demo)",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "stars": 4.7,
+      "review": "[Synthetic demo review] CS 487: Explains encryption schemes and security definitions using small examples before introducing formal proofs. Homework builds concepts gradually."
+    },
+    {
+      "professor": "Prof. Kai Pine (Demo)",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "stars": 3.0,
+      "review": "[Synthetic demo review] CS 487: The mathematical notation can be intimidating at first. Office hours helped, but the proof-based questions require substantial practice."
+    },
+    {
+      "professor": "Prof. Lane Ridge (Demo)",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "stars": 4.5,
+      "review": "[Synthetic demo review] CS 487: Good discussions of pseudorandom functions, block ciphers and authenticated encryption. Exams are challenging but aligned with the lectures."
+    },
+    {
+      "professor": "Prof. Morgan Stone (Demo)",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "stars": 2.3,
+      "review": "[Synthetic demo review] CS 487: I found the security reductions difficult to follow because lectures moved through proof details quickly. More practice with notation would help."
+    },
+    {
+      "professor": "Prof. Nico Vale (Demo)",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "stars": 3.9,
+      "review": "[Synthetic demo review] CS 487: Interesting theoretical course with demanding written assignments. It rewards careful reasoning more than memorizing cryptographic algorithms."
+    },
+    {
+      "professor": "Prof. Oakley Willow (Demo)",
+      "subject": "CS 487 - Introduction to Cryptography",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 487: Clearly distinguishes confidentiality, integrity and authentication. The instructor explains why a construction fails as carefully as why it works."
+    },
+    {
+      "professor": "Prof. Parker Alder (Demo)",
+      "subject": "CS 471 - Operating Systems",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 471: Detailed diagrams make processes and threads easier to understand. The OS/161 projects are demanding but office hours help with kernel debugging."
+    },
+    {
+      "professor": "Prof. Quinn Birch (Demo)",
+      "subject": "CS 471 - Operating Systems",
+      "stars": 3.3,
+      "review": "[Synthetic demo review] CS 471: System calls and synchronization require a lot of independent coding. Projects are worthwhile but difficult to finish if you wait until the deadline."
+    },
+    {
+      "professor": "Prof. Reese Cedar (Demo)",
+      "subject": "CS 471 - Operating Systems",
+      "stars": 4.5,
+      "review": "[Synthetic demo review] CS 471: Explains scheduling, address translation and locks with concrete examples. Exams are fair and emphasize tracing what the operating system does."
+    },
+    {
+      "professor": "Prof. Rowan Dale (Demo)",
+      "subject": "CS 471 - Operating Systems",
+      "stars": 2.6,
+      "review": "[Synthetic demo review] CS 471: Project setup and debugging were frustrating. I would have appreciated smaller practice tasks before implementing larger kernel features."
+    },
+    {
+      "professor": "Prof. Sage Elm (Demo)",
+      "subject": "CS 471 - Operating Systems",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 471: Solid lectures on memory management and file systems. The workload gets heavier later in the semester, but expectations are usually clear."
+    },
+    {
+      "professor": "Prof. Taylor Fern (Demo)",
+      "subject": "CS 471 - Operating Systems",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 471: Combines practical OS/161 programming with clear explanations of deadlock and virtual memory. Very helpful at teaching how to diagnose concurrency bugs."
+    },
+    {
+      "professor": "Prof. Avery Juniper (Demo)",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 112: Patient Python demonstrations make loops, functions and lists accessible. Plenty of practice problems and approachable office hours."
+    },
+    {
+      "professor": "Prof. Blair Kestrel (Demo)",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "stars": 3.1,
+      "review": "[Synthetic demo review] CS 112: Lectures are straightforward but assignments become harder much faster than the examples. Getting comfortable with debugging early is essential."
+    },
+    {
+      "professor": "Prof. Cameron Linden (Demo)",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "stars": 4.3,
+      "review": "[Synthetic demo review] CS 112: Good course for beginners with frequent small quizzes and programming exercises. Feedback explains common mistakes instead of just marking them wrong."
+    },
+    {
+      "professor": "Prof. Dana Marlow (Demo)",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "stars": 2.7,
+      "review": "[Synthetic demo review] CS 112: Some assignment descriptions were difficult to understand, and I would have liked more examples of input validation and edge cases."
+    },
+    {
+      "professor": "Prof. Ellis North (Demo)",
+      "subject": "CS 112 - Introduction to Computer Programming",
+      "stars": 4.1,
+      "review": "[Synthetic demo review] CS 112: Organized weekly modules and reasonable deadlines. Exams require writing short programs rather than simply recognizing syntax."
+    },
+    {
+      "professor": "Prof. Finley Orchard (Demo)",
+      "subject": "CS 330 - Formal Methods and Models",
+      "stars": 4.7,
+      "review": "[Synthetic demo review] CS 330: Draws state machines and diagrams before introducing formal definitions. Homework provides strong practice with regular expressions and finite automata."
+    },
+    {
+      "professor": "Prof. Harper Pine (Demo)",
+      "subject": "CS 330 - Formal Methods and Models",
+      "stars": 3.3,
+      "review": "[Synthetic demo review] CS 330: The proofs can be challenging if you have not studied discrete mathematics recently. Review sessions help, but there is a lot of notation."
+    },
+    {
+      "professor": "Prof. Indigo Ridge (Demo)",
+      "subject": "CS 330 - Formal Methods and Models",
+      "stars": 4.5,
+      "review": "[Synthetic demo review] CS 330: Clear explanations of grammars, computability and decidability. Grading rewards showing the steps of your reasoning."
+    },
+    {
+      "professor": "Prof. Jules Stone (Demo)",
+      "subject": "CS 330 - Formal Methods and Models",
+      "stars": 2.5,
+      "review": "[Synthetic demo review] CS 330: Lectures sometimes advance to abstract definitions before students have seen enough examples. More guided proof exercises would be helpful."
+    },
+    {
+      "professor": "Prof. Kai Vale (Demo)",
+      "subject": "CS 330 - Formal Methods and Models",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 330: Challenging but organized theory course. The homework prepares you for the style of exam questions if you practice consistently."
+    },
+    {
+      "professor": "Prof. Lane Willow (Demo)",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 262: Live C programming examples explain pointers and memory allocation well. Lab exercises help connect debugging tools with the lecture concepts."
+    },
+    {
+      "professor": "Prof. Morgan Alder (Demo)",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "stars": 3.0,
+      "review": "[Synthetic demo review] CS 262: Learning C and working from the terminal at the same time was challenging. I needed extra help with segmentation faults."
+    },
+    {
+      "professor": "Prof. Nico Birch (Demo)",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "stars": 4.4,
+      "review": "[Synthetic demo review] CS 262: Explains arrays, structs and file I/O carefully. Programming assignments build on one another and grading criteria are usually clear."
+    },
+    {
+      "professor": "Prof. Oakley Cedar (Demo)",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "stars": 2.6,
+      "review": "[Synthetic demo review] CS 262: Assignments required substantial troubleshooting beyond the lecture examples. The course could use more introductory practice with Makefiles."
+    },
+    {
+      "professor": "Prof. Parker Dale (Demo)",
+      "subject": "CS 262 - Introduction to Low-Level Programming",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 262: Practical introduction to low-level programming with a fair mix of theory and code. Start projects early to account for memory bugs."
+    },
+    {
+      "professor": "Prof. Quinn Elm (Demo)",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "stars": 4.7,
+      "review": "[Synthetic demo review] CS 455: Explains DNS, TCP and routing protocols through packet diagrams and practical programming projects. Assignments reinforce the layered network model."
+    },
+    {
+      "professor": "Prof. Reese Fern (Demo)",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "stars": 3.2,
+      "review": "[Synthetic demo review] CS 455: The lectures are detailed but sometimes dense. Problems involving network delay and congestion require more practice than I expected."
+    },
+    {
+      "professor": "Prof. Rowan Grove (Demo)",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "stars": 4.5,
+      "review": "[Synthetic demo review] CS 455: Useful discussions of reliable transfer and routing algorithms. Packet-tracing exercises make abstract networking concepts easier to understand."
+    },
+    {
+      "professor": "Prof. Sage Hale (Demo)",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "stars": 2.8,
+      "review": "[Synthetic demo review] CS 455: Coding assignments were interesting but network debugging could be difficult without more sample traces. Some homework instructions felt rushed."
+    },
+    {
+      "professor": "Prof. Taylor Ivory (Demo)",
+      "subject": "CS 455 - Computer Communications and Networking",
+      "stars": 4.1,
+      "review": "[Synthetic demo review] CS 455: Good coverage of application and transport protocols. Exams reward understanding how protocols behave in different scenarios."
+    },
+    {
+      "professor": "Prof. Avery Marlow (Demo)",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "stars": 4.9,
+      "review": "[Synthetic demo review] CS 211: Java examples clarify inheritance, interfaces and polymorphism. Projects encourage writing organized code and testing edge cases."
+    },
+    {
+      "professor": "Prof. Blair North (Demo)",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "stars": 3.4,
+      "review": "[Synthetic demo review] CS 211: Object-oriented design takes time to understand, and some projects are much harder than the lectures suggest. Office hours are valuable."
+    },
+    {
+      "professor": "Prof. Cameron Orchard (Demo)",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "stars": 4.3,
+      "review": "[Synthetic demo review] CS 211: Good explanations of classes and encapsulation. Labs provide enough practice before larger assignments and feedback is specific."
+    },
+    {
+      "professor": "Prof. Dana Pine (Demo)",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "stars": 2.8,
+      "review": "[Synthetic demo review] CS 211: I wanted more examples of exceptions and collections before they appeared in projects. Assignment grading was sometimes hard to anticipate."
+    },
+    {
+      "professor": "Prof. Ellis Ridge (Demo)",
+      "subject": "CS 211 - Object-Oriented Programming",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 211: Solid course with useful Java exercises. The workload is manageable if you consistently practice writing and reading code."
+    },
+    {
+      "professor": "Prof. Finley Stone (Demo)",
+      "subject": "CS 310 - Data Structures",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 310: Visualizes linked lists, trees and hash tables before showing code. Projects and practice exercises are great preparation for interviews."
+    },
+    {
+      "professor": "Prof. Harper Vale (Demo)",
+      "subject": "CS 310 - Data Structures",
+      "stars": 3.2,
+      "review": "[Synthetic demo review] CS 310: The data structure implementations are time-consuming, especially debugging tree operations. Lectures are clear but move quickly."
+    },
+    {
+      "professor": "Prof. Indigo Willow (Demo)",
+      "subject": "CS 310 - Data Structures",
+      "stars": 4.5,
+      "review": "[Synthetic demo review] CS 310: Good balance of implementation and time-complexity analysis. Regular homework helps reinforce the differences between data structure choices."
+    },
+    {
+      "professor": "Prof. Jules Alder (Demo)",
+      "subject": "CS 310 - Data Structures",
+      "stars": 2.6,
+      "review": "[Synthetic demo review] CS 310: Some assignments felt underspecified, and more examples of edge cases would help. I spent too much time interpreting test failures."
+    },
+    {
+      "professor": "Prof. Kai Birch (Demo)",
+      "subject": "CS 310 - Data Structures",
+      "stars": 4.1,
+      "review": "[Synthetic demo review] CS 310: Challenging projects with practical applications. Exams test both tracing operations and explaining their complexity."
+    },
+    {
+      "professor": "Prof. Lane Cedar (Demo)",
+      "subject": "CS 450 - Database Concepts",
+      "stars": 4.8,
+      "review": "[Synthetic demo review] CS 450: Explains ER diagrams, relational modeling and SQL with concrete examples. Database projects build toward a useful full-stack foundation."
+    },
+    {
+      "professor": "Prof. Morgan Dale (Demo)",
+      "subject": "CS 450 - Database Concepts",
+      "stars": 3.1,
+      "review": "[Synthetic demo review] CS 450: Normalization is explained quickly and takes extra practice. The database connection setup was sometimes more difficult than the queries."
+    },
+    {
+      "professor": "Prof. Nico Elm (Demo)",
+      "subject": "CS 450 - Database Concepts",
+      "stars": 4.4,
+      "review": "[Synthetic demo review] CS 450: Good coverage of joins, constraints and indexing. Assignments include realistic data scenarios and feedback identifies query mistakes."
+    },
+    {
+      "professor": "Prof. Oakley Fern (Demo)",
+      "subject": "CS 450 - Database Concepts",
+      "stars": 2.7,
+      "review": "[Synthetic demo review] CS 450: Project requirements could be clearer, especially around schema design. More sample outputs would help students test their SQL."
+    },
+    {
+      "professor": "Prof. Parker Grove (Demo)",
+      "subject": "CS 450 - Database Concepts",
+      "stars": 4.0,
+      "review": "[Synthetic demo review] CS 450: Practical database course with manageable weekly work. The final project combines modeling, queries and application integration."
+    },
+    {
+      "professor": "Prof. Quinn Hale (Demo)",
+      "subject": "CS 321 - Software Engineering",
+      "stars": 4.7,
+      "review": "[Synthetic demo review] CS 321: Team projects teach requirements, testing and version control in a realistic workflow. The instructor gives useful feedback on project milestones."
+    },
+    {
+      "professor": "Prof. Reese Ivory (Demo)",
+      "subject": "CS 321 - Software Engineering",
+      "stars": 3.4,
+      "review": "[Synthetic demo review] CS 321: Group work is rewarding when everyone contributes, but coordinating schedules can be difficult. Milestone expectations are generally reasonable."
+    },
+    {
+      "professor": "Prof. Rowan Juniper (Demo)",
+      "subject": "CS 321 - Software Engineering",
+      "stars": 4.5,
+      "review": "[Synthetic demo review] CS 321: Clear explanations of agile development, design and code review. The project encourages communication and documentation rather than just coding."
+    },
+    {
+      "professor": "Prof. Sage Kestrel (Demo)",
+      "subject": "CS 321 - Software Engineering",
+      "stars": 2.9,
+      "review": "[Synthetic demo review] CS 321: The team workload was uneven and I wanted more structure around peer feedback. Some written deliverables felt repetitive."
+    },
+    {
+      "professor": "Prof. Taylor Linden (Demo)",
+      "subject": "CS 321 - Software Engineering",
+      "stars": 4.1,
+      "review": "[Synthetic demo review] CS 321: Good introduction to professional development practices. The semester project requires consistent communication and time management."
+    }
+  ]
+}

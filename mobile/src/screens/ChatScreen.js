@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -14,7 +14,17 @@ import {
 import { useAuth, useUser } from "@clerk/clerk-expo";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CourseManagerModal from "../components/CourseManagerModal";
+import MobileCourseDashboard from "../components/MobileCourseDashboard";
 import { fetchCourses, sendChatMessage } from "../services/chatApi";
+
+const COURSE_TABS = [
+  { key: "overview", label: "Overview" },
+  { key: "chat", label: "Chat" },
+  { key: "calendar", label: "Calendar" },
+  { key: "assignments", label: "Assignments" },
+  { key: "grades", label: "Grades" },
+  { key: "documents", label: "Documents" },
+];
 
 const INITIAL_PROF_FOLLOWUPS = [
   "Compare Dr. Susan White and Dr. Mark Rogers",
@@ -23,10 +33,10 @@ const INITIAL_PROF_FOLLOWUPS = [
 ];
 
 const INITIAL_COURSE_FOLLOWUPS = [
-  "When is my final exam?",
-  "What is the grading breakdown?",
-  "What is the late submission policy?",
-  "What are the professor's office hours?",
+  "What assignments are due next week?",
+  "Which month has the heaviest workload?",
+  "How many exams do I have?",
+  "What grade do I need on the final?",
 ];
 
 function formatTime(date) {
@@ -190,6 +200,7 @@ export default function ChatScreen() {
   const { user } = useUser();
 
   const [mode, setMode] = useState("professor"); // "professor" | "course"
+  const [courseTab, setCourseTab] = useState("overview"); // "overview" | "chat" | "calendar" | "assignments" | "grades" | "documents"
   const [professorMessages, setProfessorMessages] = useState([createProfessorWelcome()]);
 
   const [courses, setCourses] = useState([]);
@@ -213,31 +224,29 @@ export default function ChatScreen() {
     return courseConversations[selectedCourse.id] || [createCourseWelcome(selectedCourse)];
   }, [mode, professorMessages, selectedCourse, courseConversations]);
 
-  useEffect(() => {
-    let active = true;
-    async function load() {
-      setLoadingCourses(true);
-      try {
-        const token = await getTokenRef.current();
-        const loaded = await fetchCourses(token);
-        if (!active) return;
-        setCourses(loaded);
-        if (loaded.length > 0) {
-          setSelectedCourseId((prev) =>
-            prev && loaded.some((c) => c.id === prev) ? prev : loaded[0].id
-          );
-        }
-      } catch {
-        // Non-blocking on initial load; user can still open Course Manager
-      } finally {
-        if (active) setLoadingCourses(false);
+  const refreshCourses = useCallback(async () => {
+    setLoadingCourses(true);
+    try {
+      const token = await getTokenRef.current();
+      const loaded = await fetchCourses(token);
+      setCourses(loaded);
+      if (loaded.length > 0) {
+        setSelectedCourseId((prev) =>
+          prev && loaded.some((c) => c.id === prev) ? prev : loaded[0].id
+        );
+      } else {
+        setSelectedCourseId("");
       }
+    } catch (err) {
+      setError(err?.message || "Failed to load courses from server.");
+    } finally {
+      setLoadingCourses(false);
     }
-    load();
-    return () => {
-      active = false;
-    };
   }, []);
+
+  useEffect(() => {
+    refreshCourses();
+  }, [refreshCourses]);
 
   function toggleSources(msgId) {
     setExpandedSources((prev) => ({ ...prev, [msgId]: !prev[msgId] }));
@@ -571,6 +580,7 @@ export default function ChatScreen() {
             if (!sending) {
               setError("");
               setMode("course");
+              refreshCourses();
             }
           }}
         >
@@ -603,7 +613,10 @@ export default function ChatScreen() {
           </View>
           <Pressable
             style={styles.manageCourseBtn}
-            onPress={() => setCourseModalOpen(true)}
+            onPress={() => {
+              setCourseModalOpen(true);
+              refreshCourses();
+            }}
             disabled={sending}
           >
             <Text style={styles.manageCourseBtnText}>
@@ -613,74 +626,105 @@ export default function ChatScreen() {
         </View>
       )}
 
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 4 : 0}
-      >
-        <FlatList
-          ref={listRef}
-          data={activeMessages}
-          keyExtractor={(item) => item.id}
-          renderItem={renderMessage}
-          contentContainerStyle={styles.listContent}
-          keyboardDismissMode="on-drag"
-          keyboardShouldPersistTaps="handled"
-          onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
-        />
-
-        {!!error && (
-          <View style={styles.errorBanner}>
-            <Text style={styles.errorBannerText}>{error}</Text>
-            <Pressable onPress={() => setError("")} hitSlop={8}>
-              <Text style={styles.errorDismiss}>Dismiss</Text>
-            </Pressable>
-          </View>
-        )}
-
-        <View style={styles.composerOuter}>
-          <View style={styles.composerCard}>
-            <TextInput
-              style={styles.input}
-              placeholder={
-                chatDisabled
-                  ? "Tap '+ Add Course' above to get started..."
-                  : mode === "course"
-                  ? `Ask about ${selectedCourse?.number} PDFs...`
-                  : "Ask, compare professors, or share preferences..."
-              }
-              placeholderTextColor="#94A3B8"
-              value={input}
-              onChangeText={setInput}
-              multiline
-              maxLength={500}
-              editable={!sending && !chatDisabled}
-              returnKeyType="send"
-              enterKeyHint="send"
-              submitBehavior="submit"
-              enablesReturnKeyAutomatically
-              onSubmitEditing={() => handleSend()}
-              onKeyPress={handleKeyPress}
-            />
-            <Pressable
-              style={({ pressed }) => [
-                styles.sendButton,
-                (!input.trim() || sending || chatDisabled) && styles.sendButtonDisabled,
-                pressed && input.trim() && !sending && !chatDisabled && styles.sendButtonPressed,
-              ]}
-              onPress={() => handleSend()}
-              disabled={!input.trim() || sending || chatDisabled}
-              accessibilityLabel="Send message"
-            >
-              {sending ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : (
-                <Text style={styles.sendButtonIcon}>↑</Text>
-              )}
-            </Pressable>
-          </View>
+      {/* Course Assistant 6-Tab Strip */}
+      {mode === "course" && selectedCourse && (
+        <View style={styles.courseTabsBar}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.courseTabsScroll}>
+            {COURSE_TABS.map((t) => {
+              const active = courseTab === t.key;
+              return (
+                <Pressable
+                  key={t.key}
+                  style={[styles.courseTabPill, active && styles.courseTabPillActive]}
+                  onPress={() => setCourseTab(t.key)}
+                >
+                  <Text style={[styles.courseTabText, active && styles.courseTabTextActive]}>
+                    {t.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
         </View>
-      </KeyboardAvoidingView>
+      )}
+
+      {mode === "course" && selectedCourse && courseTab !== "chat" ? (
+        <MobileCourseDashboard
+          activeTab={courseTab}
+          course={selectedCourse}
+          getToken={getToken}
+          onCourseUpdated={handleCourseUpdated}
+        />
+      ) : (
+        <KeyboardAvoidingView
+          style={styles.flex}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          keyboardVerticalOffset={Platform.OS === "ios" ? 4 : 0}
+        >
+          <FlatList
+            ref={listRef}
+            data={activeMessages}
+            keyExtractor={(item) => item.id}
+            renderItem={renderMessage}
+            contentContainerStyle={styles.listContent}
+            keyboardDismissMode="on-drag"
+            keyboardShouldPersistTaps="handled"
+            onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+          />
+
+          {!!error && (
+            <View style={styles.errorBanner}>
+              <Text style={styles.errorBannerText}>{error}</Text>
+              <Pressable onPress={() => setError("")} hitSlop={8}>
+                <Text style={styles.errorDismiss}>Dismiss</Text>
+              </Pressable>
+            </View>
+          )}
+
+          <View style={styles.composerOuter}>
+            <View style={styles.composerCard}>
+              <TextInput
+                style={styles.input}
+                placeholder={
+                  chatDisabled
+                    ? "Tap '+ Add Course' above to get started..."
+                    : mode === "course"
+                    ? `Ask about ${selectedCourse?.number} PDFs...`
+                    : "Ask, compare professors, or share preferences..."
+                }
+                placeholderTextColor="#94A3B8"
+                value={input}
+                onChangeText={setInput}
+                multiline
+                maxLength={500}
+                editable={!sending && !chatDisabled}
+                returnKeyType="send"
+                enterKeyHint="send"
+                submitBehavior="submit"
+                enablesReturnKeyAutomatically
+                onSubmitEditing={() => handleSend()}
+                onKeyPress={handleKeyPress}
+              />
+              <Pressable
+                style={({ pressed }) => [
+                  styles.sendButton,
+                  (!input.trim() || sending || chatDisabled) && styles.sendButtonDisabled,
+                  pressed && input.trim() && !sending && !chatDisabled && styles.sendButtonPressed,
+                ]}
+                onPress={() => handleSend()}
+                disabled={!input.trim() || sending || chatDisabled}
+                accessibilityLabel="Send message"
+              >
+                {sending ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Text style={styles.sendButtonIcon}>↑</Text>
+                )}
+              </Pressable>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      )}
 
       <CourseManagerModal
         visible={courseModalOpen}
@@ -840,6 +884,36 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 12,
     fontWeight: "700",
+  },
+  courseTabsBar: {
+    backgroundColor: "#FFFFFF",
+    borderBottomWidth: 1,
+    borderBottomColor: "#D1DDD6",
+  },
+  courseTabsScroll: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    gap: 8,
+  },
+  courseTabPill: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: "#F1F5F9",
+    borderWidth: 1,
+    borderColor: "#CBD5E1",
+  },
+  courseTabPillActive: {
+    backgroundColor: "#006633",
+    borderColor: "#006633",
+  },
+  courseTabText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#334155",
+  },
+  courseTabTextActive: {
+    color: "#FFFFFF",
   },
   listContent: {
     paddingHorizontal: 14,
