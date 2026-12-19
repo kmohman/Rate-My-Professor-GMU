@@ -6,6 +6,7 @@ import { COURSE_NAMESPACE, deleteDocumentVectors } from "../../../../../../lib/c
 import { rebuildCourseDashboard } from "../../../../../../lib/courseAnalyzer";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 export async function DELETE(_req, { params }) {
   const { userId } = await auth();

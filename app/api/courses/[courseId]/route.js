@@ -13,6 +13,7 @@ import {
 } from "../../../../lib/courseRag";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 export async function PATCH(req, { params }) {
   const { userId } = await auth();

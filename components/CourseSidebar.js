@@ -21,6 +21,8 @@ import {
   Typography,
 } from "@mui/material";
 
+import { parseApiJson } from "../lib/httpClient";
+
 const MAX_PDF_MB = 10;
 
 const EMPTY_COURSE_FORM = {
@@ -102,10 +104,7 @@ export default function CourseSidebar({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formValues),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Failed to save course.");
-      }
+      const data = await parseApiJson(res);
 
       if (editingCourse) {
         onCourseUpdated(data.course);
@@ -128,10 +127,7 @@ export default function CourseSidebar({
       const res = await fetch(`/api/courses/${selectedCourse.id}`, {
         method: "DELETE",
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Failed to delete course.");
-      }
+      await parseApiJson(res);
       onCourseDeleted(selectedCourse.id);
       setDeleteDialogOpen(false);
     } catch (err) {
@@ -181,13 +177,9 @@ export default function CourseSidebar({
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+      const data = await parseApiJson(res);
       if (data?.course) {
         onCourseUpdated(data.course);
-      }
-
-      if (!res.ok) {
-        throw new Error(data?.error || "Failed to process PDF.");
       }
 
       const uploadedCount = data.uploaded?.length || 0;
@@ -203,6 +195,9 @@ export default function CourseSidebar({
         } and indexed into Pinecone.${errMsg}`,
       });
     } catch (err) {
+      if (err?.data?.course) {
+        onCourseUpdated(err.data.course);
+      }
       setDocStatus({
         type: "error",
         message: err?.message || "PDF upload failed.",
@@ -225,10 +220,7 @@ export default function CourseSidebar({
         `/api/courses/${selectedCourse.id}/documents/${documentId}`,
         { method: "DELETE" }
       );
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Failed to delete document.");
-      }
+      const data = await parseApiJson(res);
       if (data?.course) {
         onCourseUpdated(data.course);
       }

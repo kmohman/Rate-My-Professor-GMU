@@ -29,6 +29,7 @@ import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { SignIn, useUser, useClerk } from "@clerk/nextjs";
 import CourseSidebar from "../../components/CourseSidebar";
 import CourseDashboardTabs from "../../components/CourseDashboardTabs";
+import { parseApiJson } from "../../lib/httpClient";
 
 const darkTheme = createTheme({
   palette: {
@@ -291,7 +292,7 @@ export default function Home() {
     try {
       const res = await fetch("/api/courses");
       if (!res.ok) return;
-      const data = await res.json();
+      const data = await parseApiJson(res);
       const loaded = Array.isArray(data?.courses) ? data.courses : [];
       setCourses(loaded);
       if (loaded.length > 0) {
@@ -428,15 +429,7 @@ export default function Home() {
         }),
       });
 
-      const contentType = res.headers.get("content-type") || "";
-      if (!res.ok) {
-        const errData = contentType.includes("application/json")
-          ? await res.json().catch(() => null)
-          : null;
-        throw new Error(errData?.error || `Request failed (${res.status})`);
-      }
-
-      const data = await res.json();
+      const data = await parseApiJson(res);
       setMessagesForTarget(targetMode, targetCourseId, (msgs) =>
         msgs.map((m) =>
           m.id === assistantId

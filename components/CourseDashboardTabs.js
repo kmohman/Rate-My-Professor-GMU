@@ -28,6 +28,7 @@ import {
   GradingDoughnutChart,
   WorkloadBarChart,
 } from "./CourseCharts";
+import { parseApiJson } from "../lib/httpClient";
 
 function daysFromToday(isoDate) {
   if (!isoDate) return null;
@@ -122,10 +123,7 @@ export default function CourseDashboardTabs({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data?.error || "Failed to update course dashboard.");
-    }
+    const data = await parseApiJson(res);
     if (data?.course) {
       onCourseUpdated(data.course);
     }
@@ -333,15 +331,15 @@ export default function CourseDashboardTabs({
         method: "POST",
         body: fd,
       });
-      const data = await res.json();
+      const data = await parseApiJson(res);
       if (data?.course) onCourseUpdated(data.course);
-      if (!res.ok) throw new Error(data?.error || "Failed to process PDF.");
 
       setDocMsg({
         type: "success",
         text: `Processed ${data.uploaded?.length || 0} PDF(s) and refreshed dashboard insights.`,
       });
     } catch (err) {
+      if (err?.data?.course) onCourseUpdated(err.data.course);
       setDocMsg({ type: "error", text: err.message });
     } finally {
       setDocUploading(false);
@@ -357,8 +355,7 @@ export default function CourseDashboardTabs({
       const res = await fetch(`/api/courses/${course.id}/documents/${docId}`, {
         method: "DELETE",
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "Delete failed.");
+      const data = await parseApiJson(res);
       if (data?.course) onCourseUpdated(data.course);
       setDocMsg({ type: "success", text: "Document deleted and dashboard updated." });
     } catch (err) {

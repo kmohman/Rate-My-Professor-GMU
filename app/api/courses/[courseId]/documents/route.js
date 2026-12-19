@@ -5,11 +5,11 @@ import OpenAI from "openai";
 import {
   generateDocumentId,
   getUserCourse,
-  saveDocumentExtraction,
-  upsertCourseDocument,
+  saveProcessedDocument,
 } from "../../../../../lib/courseStore";
 import {
   COURSE_NAMESPACE,
+  extractPdfPages,
   ingestCoursePdf,
   validatePdfBuffer,
 } from "../../../../../lib/courseRag";
@@ -19,6 +19,7 @@ import {
 } from "../../../../../lib/courseAnalyzer";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 export async function POST(req, { params }) {
   const { userId } = await auth();
@@ -94,47 +95,49 @@ export async function POST(req, { params }) {
       const previousDoc =
         course.documents?.find((d) => d.id === documentId) || existingByName;
 
-      const { pageCount, chunkCount, pages } = await ingestCoursePdf({
-        openai,
-        index,
-        userId,
-        course,
-        documentId,
-        filename,
-        buffer,
-        previousChunkCount: previousDoc?.chunkCount || 0,
-      });
+      const extracted = await extractPdfPages(buffer);
 
-      const savedDoc = await upsertCourseDocument(userId, courseId, {
-        id: documentId,
-        filename,
-        sizeBytes: buffer.length,
-        pageCount,
-        chunkCount,
-        status: "ready",
-      });
-
-      // Automatically extract structured syllabus intelligence and refresh dashboard
-      try {
-        const extraction = await analyzeSyllabusPages({
+      // Run Pinecone embedding/upsert and AI syllabus extraction in parallel to stay well under serverless timeouts
+      const [ingestResult, analysisResult] = await Promise.all([
+        ingestCoursePdf({
+          openai,
+          index,
+          userId,
+          course,
+          documentId,
+          filename,
+          buffer,
+          previousChunkCount: previousDoc?.chunkCount || 0,
+          preExtracted: extracted,
+        }),
+        analyzeSyllabusPages({
           openai,
           course,
           documentId,
           filename,
-          pages,
-        });
-        await saveDocumentExtraction(
-          userId,
-          courseId,
-          documentId,
-          extraction,
-          rebuildCourseDashboard
-        );
-      } catch (analysisErr) {
-        console.error("Syllabus analysis warning:", analysisErr);
-      }
+          pages: extracted.pages,
+        }).catch((analysisErr) => {
+          console.error("Syllabus analysis warning:", analysisErr);
+          return null;
+        }),
+      ]);
 
-      uploaded.push(savedDoc);
+      const saved = await saveProcessedDocument(
+        userId,
+        courseId,
+        {
+          id: documentId,
+          filename,
+          sizeBytes: buffer.length,
+          pageCount: ingestResult.pageCount,
+          chunkCount: ingestResult.chunkCount,
+          status: "ready",
+        },
+        analysisResult,
+        analysisResult ? rebuildCourseDashboard : null
+      );
+
+      uploaded.push(saved?.document);
     } catch (err) {
       errors.push({
         filename,

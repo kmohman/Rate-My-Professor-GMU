@@ -4,6 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { mutateCourseDashboard } from "../../../../../lib/courseStore";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 function makeId(prefix) {
   return `${prefix}_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;

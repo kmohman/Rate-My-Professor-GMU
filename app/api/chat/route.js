@@ -12,6 +12,7 @@ import { getUserCourse } from "../../../lib/courseStore";
 import { answerCourseQuestion, COURSE_NAMESPACE } from "../../../lib/courseRag";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
